@@ -1,4 +1,12 @@
 # gestion/views.py
+import json
+import logging
+import os
+import logging
+
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -12,8 +20,6 @@ from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes, force_str
 from django.template.loader import render_to_string
 from django.core.mail import EmailMessage
-
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -52,38 +58,47 @@ def registro_cliente(request):
         form = RegistroClienteForm(request.POST)
 
         if form.is_valid():
-            usuario = form.save(commit=False)
-            usuario.is_active = False
-            usuario.save()
-
-            grupo, _ = Group.objects.get_or_create(name='Cliente')
-            usuario.groups.add(grupo)
-
-            token_gen = _get_token_generator()
-
-            mail_subject = 'Activa tu cuenta en COMETE ESTE'
-
-            message = render_to_string(
-                'gestion/email_activacion.html',
-                {
-                    'user': usuario,
-                    'domain': request.get_host(),
-                    'protocol': 'https' if request.is_secure() else 'http',
-                    'uid': urlsafe_base64_encode(
-                        force_bytes(usuario.pk)
-                    ),
-                    'token': token_gen.make_token(usuario),
-                }
-            )
-
-            email = EmailMessage(
-                mail_subject,
-                message,
-                to=[usuario.email]
-            )
-
             try:
-                email.send(fail_silently=False)
+                with transaction.atomic():
+                    usuario = form.save(commit=False)
+                    usuario.is_active = False
+                    usuario.save()
+
+                    grupo, _ = Group.objects.get_or_create(
+                        name='Cliente'
+                    )
+                    usuario.groups.add(grupo)
+
+                    token_gen = _get_token_generator()
+
+                    message = render_to_string(
+                        'gestion/email_activacion.html',
+                        {
+                            'user': usuario,
+                            'domain': request.get_host(),
+                            'protocol': (
+                                'https'
+                                if request.is_secure()
+                                else 'http'
+                            ),
+                            'uid': urlsafe_base64_encode(
+                                force_bytes(usuario.pk)
+                            ),
+                            'token': token_gen.make_token(usuario),
+                        }
+                    )
+
+                    nombre = (
+                        usuario.get_full_name()
+                        or usuario.username
+                    )
+
+                    enviar_correo_brevo(
+                        destinatario=usuario.email,
+                        nombre_destinatario=nombre,
+                        asunto='Activa tu cuenta en COMETE ESTE',
+                        contenido=message,
+                    )
 
                 return render(
                     request,
@@ -95,7 +110,7 @@ def registro_cliente(request):
 
             except Exception:
                 logger.exception(
-                    'Error enviando correo de activación'
+                    'Error enviando correo mediante Brevo'
                 )
 
                 messages.error(
@@ -114,7 +129,6 @@ def registro_cliente(request):
             'form': form
         }
     )
-
 def activar_cuenta(request, uidb64, token):
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
@@ -449,3 +463,71 @@ def cambiar_estado_usuario(request, usuario_id):
     )
 
     return redirect('gestionar_usuarios')
+
+def enviar_correo_brevo(
+    destinatario,
+    nombre_destinatario,
+    asunto,
+    contenido
+):
+    api_key = os.environ.get('BREVO_API_KEY')
+    remitente = os.environ.get('BREVO_SENDER_EMAIL')
+
+    if not api_key:
+        raise ValueError(
+            'No está configurada la variable BREVO_API_KEY.'
+        )
+
+    if not remitente:
+        raise ValueError(
+            'No está configurada la variable BREVO_SENDER_EMAIL.'
+        )
+
+    payload = {
+        'sender': {
+            'name': 'COMETE ESTE',
+            'email': remitente,
+        },
+        'to': [
+            {
+                'email': destinatario,
+                'name': nombre_destinatario,
+            }
+        ],
+        'subject': asunto,
+        'textContent': contenido,
+    }
+
+    solicitud = Request(
+        'https://api.brevo.com/v3/smtp/email',
+        data=json.dumps(payload).encode('utf-8'),
+        headers={
+            'accept': 'application/json',
+            'api-key': api_key,
+            'content-type': 'application/json',
+        },
+        method='POST',
+    )
+
+    try:
+        with urlopen(solicitud, timeout=15) as respuesta:
+            cuerpo = respuesta.read().decode('utf-8')
+
+            if respuesta.status not in (200, 201, 202):
+                raise RuntimeError(
+                    f'Brevo devolvió HTTP {respuesta.status}: {cuerpo}'
+                )
+
+            return json.loads(cuerpo) if cuerpo else {}
+
+    except HTTPError as error:
+        detalle = error.read().decode('utf-8', errors='replace')
+
+        raise RuntimeError(
+            f'Brevo devolvió HTTP {error.code}: {detalle}'
+        ) from error
+
+    except URLError as error:
+        raise RuntimeError(
+            f'No fue posible conectar con Brevo: {error.reason}'
+        ) from error
