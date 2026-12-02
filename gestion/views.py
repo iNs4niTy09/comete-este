@@ -58,54 +58,56 @@ def registro_cliente(request):
         form = RegistroClienteForm(request.POST)
 
         if form.is_valid():
+            usuario = form.save(commit=False)
+            usuario.is_active = False
+            usuario.save()
+
+            grupo, _ = Group.objects.get_or_create(
+                name='Cliente'
+            )
+            usuario.groups.add(grupo)
+
+            token_gen = _get_token_generator()
+
+            message = render_to_string(
+                'gestion/email_activacion.html',
+                {
+                    'user': usuario,
+                    'domain': request.get_host(),
+                    'protocol': (
+                        'https'
+                        if request.is_secure()
+                        else 'http'
+                    ),
+                    'uid': urlsafe_base64_encode(
+                        force_bytes(usuario.pk)
+                    ),
+                    'token': token_gen.make_token(usuario),
+                }
+            )
+
+            nombre = (
+                usuario.get_full_name()
+                or usuario.username
+            )
+
             try:
-                with transaction.atomic():
-                    usuario = form.save(commit=False)
-                    usuario.is_active = False
-                    usuario.save()
+                resultado = enviar_correo_brevo(
+                    destinatario=usuario.email,
+                    nombre_destinatario=nombre,
+                    asunto='Activa tu cuenta en COMETE ESTE',
+                    contenido=message,
+                )
 
-                    grupo, _ = Group.objects.get_or_create(
-                        name='Cliente'
-                    )
-                    usuario.groups.add(grupo)
-
-                    token_gen = _get_token_generator()
-
-                    message = render_to_string(
-                        'gestion/email_activacion.html',
-                        {
-                            'user': usuario,
-                            'domain': request.get_host(),
-                            'protocol': (
-                                'https'
-                                if request.is_secure()
-                                else 'http'
-                            ),
-                            'uid': urlsafe_base64_encode(
-                                force_bytes(usuario.pk)
-                            ),
-                            'token': token_gen.make_token(usuario),
-                        }
-                    )
-
-                    nombre = (
-                        usuario.get_full_name()
-                        or usuario.username
-                    )
-
-                    enviar_correo_brevo(
-                        destinatario=usuario.email,
-                        nombre_destinatario=nombre,
-                        asunto='Activa tu cuenta en COMETE ESTE',
-                        contenido=message,
-                    )
+                logger.info(
+                    'Correo de activación aceptado por Brevo: %s',
+                    resultado.get('messageId', 'sin messageId')
+                )
 
                 return render(
                     request,
                     'gestion/registro_pendiente.html',
-                    {
-                        'email': usuario.email
-                    }
+                    {'email': usuario.email}
                 )
 
             except Exception:
@@ -113,10 +115,17 @@ def registro_cliente(request):
                     'Error enviando correo mediante Brevo'
                 )
 
-                messages.error(
+                messages.warning(
                     request,
-                    'No fue posible enviar el correo de activación. '
-                    'Inténtalo nuevamente.'
+                    'La cuenta fue creada, pero no pudimos confirmar '
+                    'el envío del correo. Revisa tu bandeja de entrada '
+                    'y la carpeta de spam antes de intentarlo nuevamente.'
+                )
+
+                return render(
+                    request,
+                    'gestion/registro_pendiente.html',
+                    {'email': usuario.email}
                 )
 
     else:
@@ -125,10 +134,9 @@ def registro_cliente(request):
     return render(
         request,
         'gestion/registro_cliente.html',
-        {
-            'form': form
-        }
+        {'form': form}
     )
+
 def activar_cuenta(request, uidb64, token):
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
