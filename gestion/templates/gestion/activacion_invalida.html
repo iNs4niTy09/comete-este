@@ -1,0 +1,87 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Enlace inválido | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="activation-page">
+    <div class="container">
+
+        <div class="activation-card">
+
+            <div class="activation-icon activation-invalid">
+                <i class="bi bi-x-lg"></i>
+            </div>
+
+            <span class="activation-label">
+                ACTIVACIÓN DE CUENTA
+            </span>
+
+            <h1>Enlace no válido</h1>
+
+            <p class="activation-description">
+                No hemos podido activar tu cuenta con este enlace.
+            </p>
+
+
+            <div class="activation-message activation-error-message">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <div>
+
+                    <strong>
+                        El enlace no puede utilizarse
+                    </strong>
+
+                    <span>
+                        El enlace de activación puede haber
+                        caducado, haber sido utilizado anteriormente
+                        o no ser válido.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="activation-warning">
+
+                <i class="bi bi-info-circle"></i>
+
+                <span>
+                    Si tu cuenta ya fue activada anteriormente,
+                    intenta iniciar sesión antes de crear una
+                    cuenta nueva.
+                </span>
+
+            </div>
+
+
+            <div class="activation-actions">
+
+                <a href="{% url 'login' %}"
+                   class="activation-secondary">
+
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Iniciar sesión
+
+                </a>
+
+
+                <a href="{% url 'registro_cliente' %}"
+                   class="activation-primary">
+
+                    Crear otra cuenta
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

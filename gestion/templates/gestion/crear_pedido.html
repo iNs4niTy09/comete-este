@@ -1,0 +1,222 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Nuevo pedido | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="reserva-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="reserva-header">
+
+            <span class="restaurant-label">
+                PEDIDOS
+            </span>
+
+            <h1>Realiza tu pedido</h1>
+
+            <p>
+                Cuéntanos qué quieres pedir y añade cualquier
+                indicación que debamos tener en cuenta.
+            </p>
+
+        </div>
+
+
+        <div class="pedido-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="reserva-card">
+
+                {% if form.non_field_errors %}
+
+                    <div class="reserva-error-general">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="reserva-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- PEDIDO -->
+                    <div class="reserva-field">
+
+                        <label for="{{ form.descripcion.id_for_label }}">
+
+                            <i class="bi bi-bag"></i>
+                            Describe tu pedido
+
+                        </label>
+
+                        {{ form.descripcion }}
+
+                        <span class="reserva-help">
+                            Indica los productos o platos que deseas solicitar.
+                        </span>
+
+                        {% for error in form.descripcion.errors %}
+
+                            <span class="reserva-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- OBSERVACIONES -->
+                    <div class="reserva-field">
+
+                        <label for="{{ form.observaciones.id_for_label }}">
+
+                            <i class="bi bi-chat-left-text"></i>
+                            Observaciones
+
+                        </label>
+
+                        {{ form.observaciones }}
+
+                        <span class="reserva-help">
+                            Campo opcional para indicaciones adicionales.
+                        </span>
+
+                        {% for error in form.observaciones.errors %}
+
+                            <span class="reserva-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+                    <div class="reserva-actions">
+
+                        <a href="{% url 'mis_pedidos' %}"
+                           class="reserva-back">
+
+                            <i class="bi bi-arrow-left"></i>
+                            Mis pedidos
+
+                        </a>
+
+
+                        <button type="submit"
+                                class="reserva-submit">
+
+                            <i class="bi bi-bag-check"></i>
+                            Realizar pedido
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PANEL LATERAL -->
+            <aside class="pedido-form-info">
+
+                <div class="reserva-info-icon">
+
+                    <i class="bi bi-egg-fried"></i>
+
+                </div>
+
+                <span>
+                    COMETE ESTE
+                </span>
+
+                <h2>
+                    Preparamos tu pedido
+                </h2>
+
+                <p>
+                    Una vez enviado podrás consultar su estado
+                    desde la sección Mis pedidos.
+                </p>
+
+
+                <div class="reserva-info-item">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    <div>
+                        <strong>Escribe tu pedido</strong>
+
+                        <small>
+                            Describe claramente lo que necesitas.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="reserva-info-item">
+
+                    <i class="bi bi-hourglass-split"></i>
+
+                    <div>
+                        <strong>Sigue su estado</strong>
+
+                        <small>
+                            Verás si está pendiente,
+                            en preparación o listo.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="reserva-info-item">
+
+                    <i class="bi bi-bag-check"></i>
+
+                    <div>
+                        <strong>Pedido entregado</strong>
+
+                        <small>
+                            El personal actualizará el pedido
+                            cuando esté completado.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <div class="pedido-form-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

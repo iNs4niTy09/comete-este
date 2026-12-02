@@ -1,0 +1,149 @@
+{% extends 'gestion/base.html' %}
+{% load static %}
+
+{% block title %}Iniciar sesión | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="container">
+
+        <div class="login-container">
+
+            <!-- FORMULARIO -->
+            <div class="login-form-side">
+
+                <span class="login-label">
+                    BIENVENIDO
+                </span>
+
+                <h1>Inicia sesión</h1>
+
+                <p class="login-description">
+                    Accede a tu cuenta para gestionar tus reservas,
+                    pedidos y demás funciones de COMETE ESTE.
+                </p>
+
+
+                {% if form.non_field_errors %}
+                    <div class="login-error">
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+
+                <form method="post" class="login-form">
+
+                    {% csrf_token %}
+
+                    <div class="login-field">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Usuario
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <i class="bi bi-person"></i>
+
+                            {{ form.username }}
+
+                        </div>
+
+                        {% for error in form.username.errors %}
+                            <span class="login-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="login-field">
+
+                        <label for="{{ form.password.id_for_label }}">
+                            Contraseña
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <i class="bi bi-lock"></i>
+
+                            {{ form.password }}
+
+                        </div>
+
+                        {% for error in form.password.errors %}
+                            <span class="login-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="login-submit"
+                    >
+                        Iniciar sesión
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </form>
+
+
+                <div class="login-register">
+
+                    <span>¿Todavía no tienes cuenta?</span>
+
+                    <a href="{% url 'registro_cliente' %}">
+                        Crear una cuenta
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- IDENTIDAD DEL RESTAURANTE -->
+            <div class="login-brand-side">
+
+                <div class="login-brand-content">
+
+                    <div class="login-logo-circle">
+
+                        <img
+                            src="{% static 'gestion/img/logo.png' %}"
+                            alt="Logo COMETE ESTE"
+                        >
+
+                    </div>
+
+                    <span>RESTAURANTE</span>
+
+                    <h2>COMETE ESTE</h2>
+
+                    <p>
+                        Almuerzos, sandwiches, pescados,
+                        carnes y mucho más.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,233 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Mis reservas | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="mis-reservas-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="mis-reservas-header">
+
+            <div>
+                <span class="restaurant-label">TUS RESERVAS</span>
+
+                <h1>Mis reservas</h1>
+
+                <p>
+                    Consulta tus reservas y revisa su estado.
+                </p>
+            </div>
+
+            <a href="{% url 'crear_reserva' %}"
+               class="nueva-reserva-btn">
+
+                <i class="bi bi-calendar-plus"></i>
+                Nueva reserva
+
+            </a>
+
+        </div>
+
+
+        {% if reservas %}
+
+        <!-- TABLA -->
+        <div class="reservas-table-card">
+
+            <div class="table-responsive">
+
+                <table class="reservas-table">
+
+                    <thead>
+                        <tr>
+                            <th>Mesa</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Personas</th>
+                            <th>Estado</th>
+                            <th>Observaciones</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for reserva in reservas %}
+
+                        <tr>
+
+                            <td data-label="Mesa">
+                                <div class="reserva-mesa">
+                                    <i class="bi bi-shop"></i>
+
+                                    <strong>
+                                        Mesa {{ reserva.mesa.numero }}
+                                    </strong>
+                                </div>
+                            </td>
+
+
+                            <td data-label="Fecha">
+                                <div class="reserva-dato">
+                                    <i class="bi bi-calendar3"></i>
+                                    {{ reserva.fecha }}
+                                </div>
+                            </td>
+
+
+                            <td data-label="Hora">
+                                <div class="reserva-dato">
+                                    <i class="bi bi-clock"></i>
+                                    {{ reserva.hora }}
+                                </div>
+                            </td>
+
+
+                            <td data-label="Personas">
+                                <div class="reserva-dato">
+                                    <i class="bi bi-people"></i>
+                                    {{ reserva.cantidad_personas }}
+                                </div>
+                            </td>
+
+
+                            <td data-label="Estado">
+
+                                {% if reserva.estado == 'pendiente' %}
+
+                                    <span class="estado-reserva estado-pendiente">
+                                        <i class="bi bi-hourglass-split"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% elif reserva.estado == 'confirmada' %}
+
+                                    <span class="estado-reserva estado-confirmada">
+                                        <i class="bi bi-check-circle"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% elif reserva.estado == 'cancelada' %}
+
+                                    <span class="estado-reserva estado-cancelada">
+                                        <i class="bi bi-x-circle"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% elif reserva.estado == 'completada' %}
+
+                                    <span class="estado-reserva estado-completada">
+                                        <i class="bi bi-check2-all"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="estado-reserva">
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td data-label="Observaciones"
+                                class="reserva-observaciones">
+
+                                {% if reserva.observaciones %}
+                                    {{ reserva.observaciones }}
+                                {% else %}
+                                    <span>Sin observaciones</span>
+                                {% endif %}
+
+                            </td>
+
+
+                            <td data-label="Acciones"
+                                class="reserva-action-cell">
+
+                                {% if reserva.estado == 'pendiente' or reserva.estado == 'confirmada' %}
+
+                                    <a href="{% url 'cancelar_reserva' reserva.id %}"
+                                       class="cancelar-reserva-link">
+
+                                        <i class="bi bi-x-lg"></i>
+                                        Cancelar
+
+                                    </a>
+
+                                {% elif reserva.estado == 'cancelada' %}
+
+                                    <span class="accion-no-disponible">
+                                        Cancelada
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="accion-no-disponible">
+                                        Finalizada
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- SIN RESERVAS -->
+        <div class="reservas-empty">
+
+            <div class="reservas-empty-icon">
+                <i class="bi bi-calendar2"></i>
+            </div>
+
+            <h2>Aún no tienes reservas</h2>
+
+            <p>
+                Cuando realices una reserva aparecerá aquí
+                para que puedas consultar su fecha, hora y estado.
+            </p>
+
+            <a href="{% url 'crear_reserva' %}"
+               class="nueva-reserva-btn">
+
+                <i class="bi bi-calendar-plus"></i>
+                Reservar una mesa
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- VOLVER -->
+        <div class="mis-reservas-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

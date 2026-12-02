@@ -1,0 +1,114 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Cancelar reserva | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="cancelar-page">
+    <div class="container">
+
+        <div class="cancelar-card">
+
+            <div class="cancelar-icon">
+                <i class="bi bi-calendar-x"></i>
+            </div>
+
+            <span class="cancelar-label">
+                CANCELAR RESERVA
+            </span>
+
+            <h1>¿Quieres cancelar tu reserva?</h1>
+
+            <p class="cancelar-description">
+                Revisa los datos antes de continuar.
+                Esta acción cambiará el estado de tu reserva a cancelada.
+            </p>
+
+
+            <!-- DATOS DE LA RESERVA -->
+            <div class="cancelar-resumen">
+
+                <div class="cancelar-dato">
+                    <i class="bi bi-shop"></i>
+
+                    <div>
+                        <span>Mesa</span>
+                        <strong>Mesa {{ reserva.mesa.numero }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="cancelar-dato">
+                    <i class="bi bi-calendar3"></i>
+
+                    <div>
+                        <span>Fecha</span>
+                        <strong>{{ reserva.fecha }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="cancelar-dato">
+                    <i class="bi bi-clock"></i>
+
+                    <div>
+                        <span>Hora</span>
+                        <strong>{{ reserva.hora }}</strong>
+                    </div>
+                </div>
+
+
+                <div class="cancelar-dato">
+                    <i class="bi bi-people"></i>
+
+                    <div>
+                        <span>Personas</span>
+                        <strong>{{ reserva.cantidad_personas }}</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ADVERTENCIA -->
+            <div class="cancelar-warning">
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <span>
+                    Al confirmar, esta reserva dejará de estar activa.
+                </span>
+            </div>
+
+
+            <!-- ACCIONES -->
+            <div class="cancelar-actions">
+
+                <a href="{% url 'mis_reservas' %}"
+                   class="cancelar-volver">
+
+                    <i class="bi bi-arrow-left"></i>
+                    No, mantener reserva
+
+                </a>
+
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="cancelar-confirmar">
+
+                        <i class="bi bi-x-circle"></i>
+                        Sí, cancelar reserva
+
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

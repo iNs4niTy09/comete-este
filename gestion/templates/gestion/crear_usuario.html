@@ -1,0 +1,325 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Crear usuario | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-form-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-form-header">
+
+            <div>
+                <span class="gestion-label">
+                    USUARIOS
+                </span>
+
+                <h1>Crear usuario</h1>
+
+                <p>
+                    Registra una nueva cuenta y asigna
+                    sus permisos dentro del sistema.
+                </p>
+            </div>
+
+            <a href="{% url 'gestionar_usuarios' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a usuarios
+
+            </a>
+
+        </div>
+
+
+        <div class="gestion-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="gestion-form-card">
+
+                {% if form.non_field_errors %}
+
+                    <div class="gestion-form-error">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="gestion-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- USUARIO -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            <i class="bi bi-person"></i>
+                            Nombre de usuario
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- NOMBRE + APELLIDO -->
+                    <div class="gestion-form-row">
+
+                        <div class="gestion-form-field">
+
+                            <label for="{{ form.first_name.id_for_label }}">
+                                <i class="bi bi-person-vcard"></i>
+                                Nombre
+                            </label>
+
+                            {{ form.first_name }}
+
+                            {% for error in form.first_name.errors %}
+                                <span class="gestion-form-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="gestion-form-field">
+
+                            <label for="{{ form.last_name.id_for_label }}">
+                                <i class="bi bi-person-vcard"></i>
+                                Apellido
+                            </label>
+
+                            {{ form.last_name }}
+
+                            {% for error in form.last_name.errors %}
+                                <span class="gestion-form-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            <i class="bi bi-envelope"></i>
+                            Correo electrónico
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ROL -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.rol.id_for_label }}">
+                            <i class="bi bi-person-badge"></i>
+                            Rol
+                        </label>
+
+                        {{ form.rol }}
+
+                        <span class="gestion-form-help">
+                            El rol determina las funciones
+                            disponibles para esta cuenta.
+                        </span>
+
+                        {% for error in form.rol.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CONTRASEÑAS -->
+                    <div class="gestion-form-row">
+
+                        <div class="gestion-form-field">
+
+                            <label for="{{ form.password1.id_for_label }}">
+                                <i class="bi bi-lock"></i>
+                                Contraseña
+                            </label>
+
+                            {{ form.password1 }}
+
+                            {% for error in form.password1.errors %}
+                                <span class="gestion-form-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="gestion-form-field">
+
+                            <label for="{{ form.password2.id_for_label }}">
+                                <i class="bi bi-shield-check"></i>
+                                Confirmar contraseña
+                            </label>
+
+                            {{ form.password2 }}
+
+                            {% for error in form.password2.errors %}
+                                <span class="gestion-form-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REQUISITOS DE CONTRASEÑA -->
+                    {% if form.password1.help_text %}
+
+                        <div class="usuario-password-info">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <div>
+                                <strong>Requisitos de contraseña</strong>
+
+                                {{ form.password1.help_text|safe }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ACCIONES -->
+                    <div class="gestion-form-actions">
+
+                        <a href="{% url 'gestionar_usuarios' %}"
+                           class="gestion-form-cancel">
+                            Cancelar
+                        </a>
+
+                        <button type="submit"
+                                class="gestion-form-submit">
+
+                            <i class="bi bi-person-plus"></i>
+                            Crear usuario
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PANEL LATERAL -->
+            <aside class="gestion-form-info">
+
+                <div class="gestion-form-info-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+
+                <span>
+                    ADMINISTRACIÓN
+                </span>
+
+                <h2>
+                    Asigna el acceso adecuado
+                </h2>
+
+                <p>
+                    Cada rol permite acceder a diferentes
+                    funciones de COMETE ESTE.
+                </p>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-shield-lock"></i>
+
+                    <div>
+                        <strong>Administrador</strong>
+
+                        <small>
+                            Administración general del sistema,
+                            usuarios, mesas e inventario.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-person-workspace"></i>
+
+                    <div>
+                        <strong>Empleado</strong>
+
+                        <small>
+                            Gestión operativa de reservas,
+                            pedidos, inventario y ventas.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-person"></i>
+
+                    <div>
+                        <strong>Cliente</strong>
+
+                        <small>
+                            Reservas, pedidos y funciones
+                            orientadas al cliente.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

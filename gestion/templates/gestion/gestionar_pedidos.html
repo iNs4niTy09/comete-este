@@ -1,0 +1,359 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Gestión de pedidos | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-page">
+    <div class="container">
+
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    ADMINISTRACIÓN
+                </span>
+
+                <h1>Gestión de pedidos</h1>
+
+                <p>
+                    Consulta los pedidos recibidos y actualiza
+                    su estado durante la preparación.
+                </p>
+            </div>
+
+            <a href="{% url 'dashboard' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+
+            </a>
+
+        </div>
+
+
+        {% if pedidos %}
+
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table pedidos-admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cliente</th>
+                            <th>Pedido</th>
+                            <th>Observaciones</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for pedido in pedidos %}
+
+                        <tr>
+
+                            <!-- ID -->
+                            <td data-label="ID">
+
+                                <span class="gestion-id">
+                                    #{{ pedido.id }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- CLIENTE -->
+                            <td data-label="Cliente">
+
+                                <div class="gestion-user">
+
+                                    <div class="gestion-user-icon">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            {{ pedido.cliente.username }}
+                                        </strong>
+
+                                        {% if pedido.cliente.first_name %}
+                                            <small class="gestion-user-name">
+                                                {{ pedido.cliente.first_name }}
+                                                {{ pedido.cliente.last_name }}
+                                            </small>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- PEDIDO -->
+                            <td data-label="Pedido">
+
+                                <div class="pedido-description">
+                                    {{ pedido.descripcion }}
+                                </div>
+
+                            </td>
+
+
+                            <!-- OBSERVACIONES -->
+                            <td data-label="Observaciones">
+
+                                <div class="pedido-observaciones">
+
+                                    {% if pedido.observaciones %}
+
+                                        {{ pedido.observaciones }}
+
+                                    {% else %}
+
+                                        <span>
+                                            Sin observaciones
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- FECHA -->
+                            <td data-label="Fecha">
+
+                                <div class="gestion-value pedido-fecha">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <span>
+                                        {{ pedido.creado_en|date:"d/m/Y" }}
+                                    </span>
+
+                                </div>
+
+                                <small class="pedido-hora">
+                                    {{ pedido.creado_en|date:"H:i" }}
+                                </small>
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+                            <td data-label="Estado">
+
+                                {% if pedido.estado == 'pendiente' %}
+
+                                    <span class="estado-pedido pedido-pendiente">
+                                        <i class="bi bi-hourglass-split"></i>
+                                        Pendiente
+                                    </span>
+
+
+                                {% elif pedido.estado == 'preparacion' %}
+
+                                    <span class="estado-pedido pedido-preparacion">
+                                        <i class="bi bi-fire"></i>
+                                        En preparación
+                                    </span>
+
+
+                                {% elif pedido.estado == 'listo' %}
+
+                                    <span class="estado-pedido pedido-listo">
+                                        <i class="bi bi-check-circle"></i>
+                                        Listo
+                                    </span>
+
+
+                                {% elif pedido.estado == 'entregado' %}
+
+                                    <span class="estado-pedido pedido-entregado">
+                                        <i class="bi bi-bag-check"></i>
+                                        Entregado
+                                    </span>
+
+
+                                {% elif pedido.estado == 'cancelado' %}
+
+                                    <span class="estado-pedido pedido-cancelado">
+                                        <i class="bi bi-x-circle"></i>
+                                        Cancelado
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+                            <td data-label="Acciones">
+
+                                <div class="gestion-actions">
+
+                                {% if pedido.estado == 'pendiente' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_pedido' pedido.id 'preparacion' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-warning"
+                                        >
+                                            <i class="bi bi-fire"></i>
+                                            Preparar
+                                        </button>
+
+                                    </form>
+
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_pedido' pedido.id 'cancelado' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-danger"
+                                        >
+                                            <i class="bi bi-x-lg"></i>
+                                            Cancelar
+                                        </button>
+
+                                    </form>
+
+
+                                {% elif pedido.estado == 'preparacion' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_pedido' pedido.id 'listo' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-primary"
+                                        >
+                                            <i class="bi bi-check-lg"></i>
+                                            Marcar listo
+                                        </button>
+
+                                    </form>
+
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_pedido' pedido.id 'cancelado' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-danger"
+                                        >
+                                            <i class="bi bi-x-lg"></i>
+                                            Cancelar
+                                        </button>
+
+                                    </form>
+
+
+                                {% elif pedido.estado == 'listo' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_pedido' pedido.id 'entregado' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-success"
+                                        >
+                                            <i class="bi bi-bag-check"></i>
+                                            Entregar
+                                        </button>
+
+                                    </form>
+
+
+                                {% elif pedido.estado == 'entregado' %}
+
+                                    <span class="gestion-finalizada">
+                                        Pedido entregado
+                                    </span>
+
+
+                                {% elif pedido.estado == 'cancelado' %}
+
+                                    <span class="gestion-finalizada">
+                                        Sin acciones
+                                    </span>
+
+                                {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="gestion-empty">
+
+            <div class="gestion-empty-icon">
+                <i class="bi bi-bag"></i>
+            </div>
+
+            <h2>No hay pedidos registrados</h2>
+
+            <p>
+                Los pedidos realizados por los clientes
+                aparecerán aquí.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="gestion-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

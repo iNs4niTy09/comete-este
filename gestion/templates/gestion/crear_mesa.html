@@ -1,0 +1,240 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Nueva mesa | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-form-page">
+    <div class="container">
+
+        <div class="gestion-form-header">
+
+            <div>
+                <span class="gestion-label">MESAS</span>
+
+                <h1>Crear mesa</h1>
+
+                <p>
+                    Añade una nueva mesa y define la cantidad
+                    máxima de personas que puede recibir.
+                </p>
+            </div>
+
+            <a href="{% url 'gestionar_mesas' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a las mesas
+
+            </a>
+
+        </div>
+
+
+        <div class="gestion-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="gestion-form-card">
+
+                {% if form.non_field_errors %}
+
+                    <div class="gestion-form-error">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="gestion-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- NÚMERO -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.numero.id_for_label }}">
+                            <i class="bi bi-hash"></i>
+                            Número de mesa
+                        </label>
+
+                        {{ form.numero }}
+
+                        <span class="gestion-form-help">
+                            Utiliza un número que permita identificar
+                            fácilmente la mesa dentro del restaurante.
+                        </span>
+
+                        {% for error in form.numero.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CAPACIDAD -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.capacidad.id_for_label }}">
+                            <i class="bi bi-people"></i>
+                            Capacidad
+                        </label>
+
+                        {{ form.capacidad }}
+
+                        <span class="gestion-form-help">
+                            Número máximo de personas permitidas
+                            para esta mesa.
+                        </span>
+
+                        {% for error in form.capacidad.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACTIVA -->
+                    <div class="gestion-switch">
+
+                        {{ form.activa }}
+
+                        <label for="{{ form.activa.id_for_label }}">
+
+                            <strong>
+                                Mesa activa
+                            </strong>
+
+                            <span>
+                                Las mesas activas estarán disponibles
+                                para nuevas reservas.
+                            </span>
+
+                        </label>
+
+                        {% for error in form.activa.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+                    <div class="gestion-form-actions">
+
+                        <a href="{% url 'gestionar_mesas' %}"
+                           class="gestion-form-cancel">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="gestion-form-submit">
+
+                            <i class="bi bi-plus-circle"></i>
+                            Crear mesa
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+            <aside class="gestion-form-info">
+
+                <div class="gestion-form-info-icon">
+                    <i class="bi bi-grid-3x3-gap"></i>
+                </div>
+
+                <span>ORGANIZACIÓN</span>
+
+                <h2>
+                    Configura las mesas del restaurante
+                </h2>
+
+                <p>
+                    Las mesas disponibles forman parte del sistema
+                    de reservas de COMETE ESTE.
+                </p>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-hash"></i>
+
+                    <div>
+                        <strong>Número</strong>
+
+                        <small>
+                            Identifica cada mesa dentro del sistema.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-people"></i>
+
+                    <div>
+                        <strong>Capacidad</strong>
+
+                        <small>
+                            Evita reservas para más personas
+                            de las que admite la mesa.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-toggle-on"></i>
+
+                    <div>
+                        <strong>Disponibilidad</strong>
+
+                        <small>
+                            Desactiva temporalmente una mesa
+                            sin eliminarla del sistema.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,249 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Editar mesa | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-form-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-form-header">
+
+            <div>
+                <span class="gestion-label">
+                    MESAS
+                </span>
+
+                <h1>
+                    Editar mesa {{ mesa.numero }}
+                </h1>
+
+                <p>
+                    Actualiza la identificación, capacidad
+                    o disponibilidad de esta mesa.
+                </p>
+            </div>
+
+            <a href="{% url 'gestionar_mesas' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a las mesas
+
+            </a>
+
+        </div>
+
+
+        <div class="gestion-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="gestion-form-card">
+
+                {% if form.non_field_errors %}
+
+                    <div class="gestion-form-error">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="gestion-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- NÚMERO -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.numero.id_for_label }}">
+                            <i class="bi bi-hash"></i>
+                            Número de mesa
+                        </label>
+
+                        {{ form.numero }}
+
+                        <span class="gestion-form-help">
+                            Número utilizado para identificar
+                            esta mesa dentro del restaurante.
+                        </span>
+
+                        {% for error in form.numero.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CAPACIDAD -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.capacidad.id_for_label }}">
+                            <i class="bi bi-people"></i>
+                            Capacidad
+                        </label>
+
+                        {{ form.capacidad }}
+
+                        <span class="gestion-form-help">
+                            Número máximo de personas que pueden
+                            reservar esta mesa.
+                        </span>
+
+                        {% for error in form.capacidad.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ESTADO -->
+                    <div class="gestion-switch">
+
+                        {{ form.activa }}
+
+                        <label for="{{ form.activa.id_for_label }}">
+
+                            <strong>
+                                Mesa activa
+                            </strong>
+
+                            <span>
+                                Una mesa activa puede aparecer
+                                entre las opciones disponibles
+                                para nuevas reservas.
+                            </span>
+
+                        </label>
+
+                        {% for error in form.activa.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+                    <div class="gestion-form-actions">
+
+                        <a href="{% url 'gestionar_mesas' %}"
+                           class="gestion-form-cancel">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="gestion-form-submit">
+
+                            <i class="bi bi-floppy"></i>
+                            Guardar cambios
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PANEL LATERAL -->
+            <aside class="gestion-form-info">
+
+                <div class="gestion-form-info-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+
+                <span>
+                    MESA {{ mesa.numero }}
+                </span>
+
+                <h2>
+                    Configuración de la mesa
+                </h2>
+
+                <p>
+                    Los cambios de capacidad y disponibilidad
+                    afectarán a las nuevas reservas realizadas
+                    desde la plataforma.
+                </p>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-hash"></i>
+
+                    <div>
+                        <strong>Identificación</strong>
+
+                        <small>
+                            Cada mesa debe tener un número único.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-people"></i>
+
+                    <div>
+                        <strong>Capacidad</strong>
+
+                        <small>
+                            El formulario de reserva comprueba
+                            este límite de personas.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-toggle-on"></i>
+
+                    <div>
+                        <strong>Disponibilidad</strong>
+
+                        <small>
+                            Puedes desactivar temporalmente una
+                            mesa sin eliminarla.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

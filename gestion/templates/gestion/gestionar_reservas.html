@@ -1,0 +1,311 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Gestión de reservas | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    ADMINISTRACIÓN
+                </span>
+
+                <h1>Gestión de reservas</h1>
+
+                <p>
+                    Consulta las reservas del restaurante
+                    y actualiza su estado.
+                </p>
+            </div>
+
+            <a href="{% url 'dashboard' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+
+            </a>
+
+        </div>
+
+
+        {% if reservas %}
+
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cliente</th>
+                            <th>Mesa</th>
+                            <th>Personas</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for reserva in reservas %}
+
+                        <tr>
+
+                            <td data-label="ID">
+                                <span class="gestion-id">
+                                    #{{ reserva.id }}
+                                </span>
+                            </td>
+
+
+                            <td data-label="Cliente">
+
+                                <div class="gestion-user">
+
+                                    <div class="gestion-user-icon">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+
+                                    <strong>
+                                        {{ reserva.cliente.username }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <td data-label="Mesa">
+
+                                <div class="gestion-value">
+                                    <i class="bi bi-shop"></i>
+                                    Mesa {{ reserva.mesa.numero }}
+                                </div>
+
+                            </td>
+
+
+                            <td data-label="Personas">
+
+                                <div class="gestion-value">
+                                    <i class="bi bi-people"></i>
+                                    {{ reserva.cantidad_personas }}
+                                </div>
+
+                            </td>
+
+
+                            <td data-label="Fecha">
+
+                                <div class="gestion-value">
+                                    <i class="bi bi-calendar3"></i>
+                                    {{ reserva.fecha }}
+                                </div>
+
+                            </td>
+
+
+                            <td data-label="Hora">
+
+                                <div class="gestion-value">
+                                    <i class="bi bi-clock"></i>
+                                    {{ reserva.hora }}
+                                </div>
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+                            <td data-label="Estado">
+
+                                {% if reserva.estado == 'pendiente' %}
+
+                                    <span class="estado-reserva estado-pendiente">
+                                        <i class="bi bi-hourglass-split"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% elif reserva.estado == 'confirmada' %}
+
+                                    <span class="estado-reserva estado-confirmada">
+                                        <i class="bi bi-check-circle"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% elif reserva.estado == 'cancelada' %}
+
+                                    <span class="estado-reserva estado-cancelada">
+                                        <i class="bi bi-x-circle"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% elif reserva.estado == 'completada' %}
+
+                                    <span class="estado-reserva estado-completada">
+                                        <i class="bi bi-check2-all"></i>
+                                        {{ reserva.get_estado_display }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+                            <td data-label="Acciones">
+
+                                <div class="gestion-actions">
+
+                                {% if reserva.estado == 'pendiente' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_reserva' reserva.id 'confirmada' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-success"
+                                            title="Confirmar reserva"
+                                        >
+                                            <i class="bi bi-check-lg"></i>
+                                            Confirmar
+                                        </button>
+
+                                    </form>
+
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_reserva' reserva.id 'cancelada' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-danger"
+                                            title="Cancelar reserva"
+                                        >
+                                            <i class="bi bi-x-lg"></i>
+                                            Cancelar
+                                        </button>
+
+                                    </form>
+
+
+                                {% elif reserva.estado == 'confirmada' %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_reserva' reserva.id 'completada' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-primary"
+                                            title="Marcar como completada"
+                                        >
+                                            <i class="bi bi-check2-all"></i>
+                                            Completar
+                                        </button>
+
+                                    </form>
+
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cambiar_estado_reserva' reserva.id 'cancelada' %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="gestion-btn gestion-btn-danger"
+                                            title="Cancelar reserva"
+                                        >
+                                            <i class="bi bi-x-lg"></i>
+                                            Cancelar
+                                        </button>
+
+                                    </form>
+
+
+                                {% elif reserva.estado == 'cancelada' %}
+
+                                    <span class="gestion-finalizada">
+                                        Sin acciones
+                                    </span>
+
+
+                                {% elif reserva.estado == 'completada' %}
+
+                                    <span class="gestion-finalizada">
+                                        Finalizada
+                                    </span>
+
+                                {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- ESTADO VACÍO -->
+        <div class="gestion-empty">
+
+            <div class="gestion-empty-icon">
+                <i class="bi bi-calendar2"></i>
+            </div>
+
+            <h2>No hay reservas registradas</h2>
+
+            <p>
+                Las nuevas reservas realizadas por los clientes
+                aparecerán en esta sección.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="gestion-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

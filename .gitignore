@@ -1,0 +1,29 @@
+# Variables de entorno y secretos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Archivos generados por collectstatic
+staticfiles/
+
+# Archivos subidos por usuarios
+media/
+
+# Logs
+*.log
+
+# Editores
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+backups/
+db.sqlite3

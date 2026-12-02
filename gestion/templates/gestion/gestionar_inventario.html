@@ -1,0 +1,263 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Inventario | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    INVENTARIO
+                </span>
+
+                <h1>Control de inventario</h1>
+
+                <p>
+                    Consulta las existencias y detecta rápidamente
+                    los ingredientes que necesitan reposición.
+                </p>
+            </div>
+
+            <div class="gestion-header-actions">
+
+                {% if es_administrador %}
+
+                    <a href="{% url 'crear_ingrediente' %}"
+                       class="gestion-create-btn">
+
+                        <i class="bi bi-plus-lg"></i>
+                        Nuevo ingrediente
+
+                    </a>
+
+                {% endif %}
+
+
+                <a href="{% url 'dashboard' %}"
+                   class="gestion-back">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver al panel
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% if ingredientes %}
+
+        <!-- RESUMEN -->
+        <div class="inventario-summary">
+
+            <div class="inventario-summary-item">
+
+                <i class="bi bi-boxes"></i>
+
+                <div>
+                    <span>INGREDIENTES</span>
+                    <strong>{{ ingredientes|length }}</strong>
+                </div>
+
+            </div>
+
+            <div class="inventario-summary-text">
+                <i class="bi bi-info-circle"></i>
+
+                Los ingredientes con stock igual o inferior
+                al mínimo aparecerán destacados.
+            </div>
+
+        </div>
+
+
+        <!-- TABLA -->
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table">
+
+                    <thead>
+                        <tr>
+                            <th>Ingrediente</th>
+                            <th>Stock actual</th>
+                            <th>Stock mínimo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for ingrediente in ingredientes %}
+
+                        <tr>
+
+                            <!-- INGREDIENTE -->
+                            <td data-label="Ingrediente">
+
+                                <div class="ingrediente-name">
+
+                                    <div class="ingrediente-icon">
+                                        <i class="bi bi-basket2"></i>
+                                    </div>
+
+                                    <strong>
+                                        {{ ingrediente.nombre }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- STOCK -->
+                            <td data-label="Stock actual">
+
+                                <div class="stock-value">
+                                    <strong>
+                                        {{ ingrediente.cantidad }}
+                                    </strong>
+
+                                    <span>
+                                        {{ ingrediente.get_unidad_display }}
+                                    </span>
+                                </div>
+
+                            </td>
+
+
+                            <!-- STOCK MÍNIMO -->
+                            <td data-label="Stock mínimo">
+
+                                <div class="stock-value stock-minimo">
+                                    <strong>
+                                        {{ ingrediente.stock_minimo }}
+                                    </strong>
+
+                                    <span>
+                                        {{ ingrediente.get_unidad_display }}
+                                    </span>
+                                </div>
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+                            <td data-label="Estado">
+
+                                {% if not ingrediente.activo %}
+
+                                    <span class="estado-stock stock-inactivo">
+                                        <i class="bi bi-pause-circle"></i>
+                                        Inactivo
+                                    </span>
+
+                                {% elif ingrediente.cantidad <= ingrediente.stock_minimo %}
+
+                                    <span class="estado-stock stock-bajo">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                        Stock bajo
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="estado-stock stock-ok">
+                                        <i class="bi bi-check-circle"></i>
+                                        Stock suficiente
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+                            <td data-label="Acciones">
+
+                                {% if es_administrador %}
+
+                                    <a href="{% url 'editar_ingrediente' ingrediente.id %}"
+                                       class="gestion-edit-btn">
+
+                                        <i class="bi bi-pencil"></i>
+                                        Editar
+
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="gestion-finalizada">
+                                        Solo lectura
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="gestion-empty">
+
+            <div class="gestion-empty-icon">
+                <i class="bi bi-box-seam"></i>
+            </div>
+
+            <h2>Inventario vacío</h2>
+
+            <p>
+                Todavía no existen ingredientes registrados
+                en el sistema.
+            </p>
+
+            {% if es_administrador %}
+
+                <a href="{% url 'crear_ingrediente' %}"
+                   class="gestion-create-btn">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Registrar ingrediente
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="gestion-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

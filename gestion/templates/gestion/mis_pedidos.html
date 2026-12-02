@@ -1,0 +1,216 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Mis pedidos | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="mis-pedidos-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="mis-pedidos-header">
+
+            <div>
+                <span class="restaurant-label">
+                    TUS PEDIDOS
+                </span>
+
+                <h1>Mis pedidos</h1>
+
+                <p>
+                    Consulta tus pedidos y comprueba
+                    en qué estado se encuentran.
+                </p>
+            </div>
+
+            <a href="{% url 'crear_pedido' %}"
+               class="nuevo-pedido-btn">
+
+                <i class="bi bi-bag-plus"></i>
+                Nuevo pedido
+
+            </a>
+
+        </div>
+
+
+        {% if pedidos %}
+
+        <!-- LISTADO -->
+        <div class="pedidos-client-list">
+
+            {% for pedido in pedidos %}
+
+                <article class="pedido-client-card">
+
+                    <!-- CABECERA DEL PEDIDO -->
+                    <div class="pedido-client-header">
+
+                        <div class="pedido-client-number">
+
+                            <div class="pedido-client-icon">
+                                <i class="bi bi-bag"></i>
+                            </div>
+
+                            <div>
+                                <span>PEDIDO</span>
+
+                                <strong>
+                                    #{{ pedido.id }}
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ESTADO -->
+
+                        {% if pedido.estado == 'pendiente' %}
+
+                            <span class="estado-pedido pedido-pendiente">
+                                <i class="bi bi-hourglass-split"></i>
+                                Pendiente
+                            </span>
+
+                        {% elif pedido.estado == 'preparacion' %}
+
+                            <span class="estado-pedido pedido-preparacion">
+                                <i class="bi bi-fire"></i>
+                                En preparación
+                            </span>
+
+                        {% elif pedido.estado == 'listo' %}
+
+                            <span class="estado-pedido pedido-listo">
+                                <i class="bi bi-check-circle"></i>
+                                Listo
+                            </span>
+
+                        {% elif pedido.estado == 'entregado' %}
+
+                            <span class="estado-pedido pedido-entregado">
+                                <i class="bi bi-bag-check"></i>
+                                Entregado
+                            </span>
+
+                        {% elif pedido.estado == 'cancelado' %}
+
+                            <span class="estado-pedido pedido-cancelado">
+                                <i class="bi bi-x-circle"></i>
+                                Cancelado
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- DESCRIPCIÓN -->
+                    <div class="pedido-client-content">
+
+                        <span class="pedido-client-label">
+                            Tu pedido
+                        </span>
+
+                        <p>
+                            {{ pedido.descripcion }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- INFORMACIÓN -->
+                    <div class="pedido-client-footer">
+
+                        <div>
+
+                            <i class="bi bi-calendar3"></i>
+
+                            <span>
+                                {{ pedido.creado_en|date:"d/m/Y" }}
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="bi bi-clock"></i>
+
+                            <span>
+                                {{ pedido.creado_en|date:"H:i" }}
+                            </span>
+
+                        </div>
+
+
+                        {% if pedido.observaciones %}
+
+                            <div class="pedido-client-observacion">
+
+                                <i class="bi bi-chat-left-text"></i>
+
+                                <span>
+                                    {{ pedido.observaciones }}
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <!-- SIN PEDIDOS -->
+        <div class="pedidos-empty">
+
+            <div class="pedidos-empty-icon">
+                <i class="bi bi-bag"></i>
+            </div>
+
+            <h2>
+                Aún no tienes pedidos
+            </h2>
+
+            <p>
+                Cuando realices un pedido podrás consultar
+                aquí su estado y la información asociada.
+            </p>
+
+            <a href="{% url 'crear_pedido' %}"
+               class="nuevo-pedido-btn">
+
+                <i class="bi bi-bag-plus"></i>
+                Realizar un pedido
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- VOLVER -->
+        <div class="mis-pedidos-footer">
+
+            <a href="{% url 'dashboard' %}">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

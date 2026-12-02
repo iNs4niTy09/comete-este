@@ -1,0 +1,233 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Gestión de mesas | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    ADMINISTRACIÓN
+                </span>
+
+                <h1>Gestión de mesas</h1>
+
+                <p>
+                    Administra las mesas del restaurante,
+                    su capacidad y disponibilidad.
+                </p>
+            </div>
+
+
+            <div class="gestion-header-actions">
+
+                <a href="{% url 'crear_mesa' %}"
+                   class="gestion-create-btn">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Nueva mesa
+
+                </a>
+
+                <a href="{% url 'dashboard' %}"
+                   class="gestion-back">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver al panel
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% if mesas %}
+
+        <!-- RESUMEN -->
+        <div class="mesas-summary">
+
+            <div class="mesas-summary-icon">
+                <i class="bi bi-grid-3x3-gap"></i>
+            </div>
+
+            <div>
+                <span>MESAS REGISTRADAS</span>
+
+                <strong>
+                    {{ mesas|length }}
+                </strong>
+            </div>
+
+            <p>
+                Las mesas activas estarán disponibles
+                en el formulario de reservas.
+            </p>
+
+        </div>
+
+
+        <!-- TABLA -->
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table">
+
+                    <thead>
+                        <tr>
+                            <th>Mesa</th>
+                            <th>Capacidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for mesa in mesas %}
+
+                        <tr>
+
+                            <!-- MESA -->
+                            <td data-label="Mesa">
+
+                                <div class="mesa-name">
+
+                                    <div class="mesa-icon">
+                                        <i class="bi bi-grid-3x3-gap"></i>
+                                    </div>
+
+                                    <div>
+                                        <span>MESA</span>
+
+                                        <strong>
+                                            Nº {{ mesa.numero }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- CAPACIDAD -->
+                            <td data-label="Capacidad">
+
+                                <div class="gestion-value">
+
+                                    <i class="bi bi-people"></i>
+
+                                    <strong>
+                                        {{ mesa.capacidad }}
+                                    </strong>
+
+                                    <span>
+                                        personas
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+                            <td data-label="Estado">
+
+                                {% if mesa.activa %}
+
+                                    <span class="estado-mesa mesa-activa">
+                                        <i class="bi bi-check-circle"></i>
+                                        Activa
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="estado-mesa mesa-inactiva">
+                                        <i class="bi bi-pause-circle"></i>
+                                        Inactiva
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+                            <td data-label="Acciones">
+
+                                <a href="{% url 'editar_mesa' mesa.id %}"
+                                   class="gestion-edit-btn">
+
+                                    <i class="bi bi-pencil"></i>
+                                    Editar
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- ESTADO VACÍO -->
+        <div class="gestion-empty">
+
+            <div class="gestion-empty-icon">
+                <i class="bi bi-grid-3x3-gap"></i>
+            </div>
+
+            <h2>
+                No hay mesas registradas
+            </h2>
+
+            <p>
+                Crea la primera mesa para comenzar
+                a utilizar el sistema de reservas.
+            </p>
+
+            <a href="{% url 'crear_mesa' %}"
+               class="gestion-create-btn">
+
+                <i class="bi bi-plus-lg"></i>
+                Crear primera mesa
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="gestion-footer">
+
+            <a href="{% url 'dashboard' %}">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

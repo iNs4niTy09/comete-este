@@ -1,0 +1,707 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Panel de control | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+    <div class="container">
+
+        <!-- =====================================================
+             CABECERA
+             ===================================================== -->
+
+        <div class="dashboard-header">
+
+            <div>
+                <span class="dashboard-label">
+                    PANEL DE CONTROL
+                </span>
+
+                <h1>
+                    Hola, {{ user.first_name|default:user.username }}
+                </h1>
+
+                <p>
+                    Has iniciado sesión como
+                    <strong>{{ rol }}</strong>.
+                </p>
+            </div>
+
+            <div class="dashboard-role">
+                <i class="bi bi-person-badge"></i>
+                {{ rol }}
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ADMINISTRADOR / EMPLEADO
+             ===================================================== -->
+
+        {% if rol == 'Administrador' or rol == 'Empleado' %}
+
+
+        <!-- =====================================================
+             ACCESOS RÁPIDOS
+             ===================================================== -->
+
+        <div class="dashboard-section-header dashboard-section-small">
+
+            <div>
+                <span>ACCESOS RÁPIDOS</span>
+                <h2>Acciones frecuentes</h2>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-quick-actions">
+
+            <!-- REGISTRAR VENTA -->
+            <a href="{% url 'registrar_venta' %}">
+
+                <i class="bi bi-plus-circle"></i>
+
+                <div>
+                    <strong>Registrar venta</strong>
+                    <span>Añadir una venta nueva</span>
+                </div>
+
+            </a>
+
+
+            {% if rol == 'Administrador' %}
+
+                <!-- NUEVO INGREDIENTE -->
+                <a href="{% url 'crear_ingrediente' %}">
+
+                    <i class="bi bi-cart-plus"></i>
+
+                    <div>
+                        <strong>Nuevo ingrediente</strong>
+                        <span>Añadir producto al inventario</span>
+                    </div>
+
+                </a>
+
+
+                <!-- REPORTE -->
+                <a href="{% url 'reporte_ventas' %}">
+
+                    <i class="bi bi-graph-up-arrow"></i>
+
+                    <div>
+                        <strong>Reporte de ventas</strong>
+                        <span>Consultar resultados del negocio</span>
+                    </div>
+
+                </a>
+
+            {% else %}
+
+                <!-- EMPLEADO: RESERVAS -->
+                <a href="{% url 'gestionar_reservas' %}">
+
+                    <i class="bi bi-calendar-check"></i>
+
+                    <div>
+                        <strong>Reservas</strong>
+                        <span>Gestionar reservas pendientes</span>
+                    </div>
+
+                </a>
+
+
+                <!-- EMPLEADO: PEDIDOS -->
+                <a href="{% url 'gestionar_pedidos' %}">
+
+                    <i class="bi bi-bag-check"></i>
+
+                    <div>
+                        <strong>Pedidos</strong>
+                        <span>Gestionar pedidos activos</span>
+                    </div>
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =====================================================
+             INDICADORES
+             ===================================================== -->
+
+        <div class="dashboard-section-header">
+
+            <div>
+                <span>RESUMEN</span>
+                <h2>Estado del negocio</h2>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stats">
+
+            <!-- VENTAS HOY -->
+            <div class="dashboard-stat stat-ventas">
+
+                <div class="dashboard-stat-icon">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        VENTAS HOY
+                    </span>
+
+                    <strong>
+                        ${{ ventas_hoy }}
+                    </strong>
+
+                    <small>
+                        Total registrado durante el día
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- STOCK -->
+            <div class="dashboard-stat stat-stock">
+
+                <div class="dashboard-stat-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        STOCK CRÍTICO
+                    </span>
+
+                    <strong>
+                        {{ stock_critico }}
+                    </strong>
+
+                    <small>
+                        Ingredientes bajo el mínimo
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESERVAS -->
+            <div class="dashboard-stat stat-reservas">
+
+                <div class="dashboard-stat-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        RESERVAS HOY
+                    </span>
+
+                    <strong>
+                        {{ reservas_hoy }}
+                    </strong>
+
+                    <small>
+                        Reservas pendientes hoy
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PEDIDOS -->
+            <div class="dashboard-stat stat-pedidos">
+
+                <div class="dashboard-stat-icon">
+                    <i class="bi bi-bag-check"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        PEDIDOS ACTIVOS
+                    </span>
+
+                    <strong>
+                        {{ pedidos_activos }}
+                    </strong>
+
+                    <small>
+                        Pendientes o en preparación
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             GESTIÓN PRINCIPAL
+             ===================================================== -->
+
+        <div class="dashboard-section-header">
+
+            <div>
+                <span>GESTIÓN</span>
+
+                <h2>
+                    Administración del restaurante
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-actions-grid">
+
+            <!-- RESERVAS -->
+            <a href="{% url 'gestionar_reservas' %}"
+               class="dashboard-action">
+
+                <div class="dashboard-action-icon action-reserva">
+                    <i class="bi bi-calendar2-check"></i>
+                </div>
+
+                <div class="dashboard-action-content">
+
+                    <h3>Reservas</h3>
+
+                    <p>
+                        Revisa y actualiza las reservas
+                        realizadas por los clientes.
+                    </p>
+
+                    <span>
+                        Gestionar reservas
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- PEDIDOS -->
+            <a href="{% url 'gestionar_pedidos' %}"
+               class="dashboard-action">
+
+                <div class="dashboard-action-icon action-pedido">
+                    <i class="bi bi-bag"></i>
+                </div>
+
+                <div class="dashboard-action-content">
+
+                    <h3>Pedidos</h3>
+
+                    <p>
+                        Consulta y cambia el estado
+                        de los pedidos.
+                    </p>
+
+                    <span>
+                        Gestionar pedidos
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- INVENTARIO -->
+            <a href="{% url 'gestionar_inventario' %}"
+               class="dashboard-action">
+
+                <div class="dashboard-action-icon action-inventario">
+                    <i class="bi bi-boxes"></i>
+                </div>
+
+                <div class="dashboard-action-content">
+
+                    <h3>Inventario</h3>
+
+                    <p>
+                        Consulta existencias y controla
+                        el stock de ingredientes.
+                    </p>
+
+                    <span>
+                        Ver inventario
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- VENTAS -->
+            <a href="{% url 'listar_ventas' %}"
+               class="dashboard-action">
+
+                <div class="dashboard-action-icon action-venta">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <div class="dashboard-action-content">
+
+                    <h3>Ventas</h3>
+
+                    <p>
+                        Consulta las ventas registradas
+                        en el sistema.
+                    </p>
+
+                    <span>
+                        Ver ventas
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- =====================================================
+             SOLO ADMINISTRADOR
+             ===================================================== -->
+
+        {% if rol == 'Administrador' %}
+
+        <div class="dashboard-section-header">
+
+            <div>
+                <span>ADMINISTRACIÓN</span>
+
+                <h2>
+                    Configuración del sistema
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-admin-grid">
+
+            <!-- MESAS -->
+            <a href="{% url 'gestionar_mesas' %}"
+               class="dashboard-admin-card">
+
+                <i class="bi bi-grid-3x3-gap"></i>
+
+                <div>
+
+                    <strong>
+                        Mesas
+                    </strong>
+
+                    <span>
+                        Crear y editar mesas
+                        del restaurante
+                    </span>
+
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+
+            <!-- USUARIOS -->
+            <a href="{% url 'gestionar_usuarios' %}"
+               class="dashboard-admin-card">
+
+                <i class="bi bi-people"></i>
+
+                <div>
+
+                    <strong>
+                        Usuarios
+                    </strong>
+
+                    <span>
+                        Gestionar usuarios y roles
+                    </span>
+
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+
+            <!-- CREAR USUARIO -->
+            <a href="{% url 'crear_usuario' %}"
+               class="dashboard-admin-card">
+
+                <i class="bi bi-person-plus"></i>
+
+                <div>
+
+                    <strong>
+                        Crear usuario
+                    </strong>
+
+                    <span>
+                        Registrar una cuenta
+                        desde administración
+                    </span>
+
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+
+            <!-- REPORTES -->
+            <a href="{% url 'reporte_ventas' %}"
+               class="dashboard-admin-card">
+
+                <i class="bi bi-bar-chart-line"></i>
+
+                <div>
+
+                    <strong>
+                        Reportes
+                    </strong>
+
+                    <span>
+                        Analizar las ventas
+                        del restaurante
+                    </span>
+
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             CLIENTE
+             ===================================================== -->
+
+        {% if rol == 'Cliente' %}
+
+        <div class="dashboard-client-welcome">
+
+            <div>
+
+                <span>
+                    COMETE ESTE
+                </span>
+
+                <h2>
+                    ¿Qué quieres hacer hoy?
+                </h2>
+
+                <p>
+                    Gestiona tus reservas y pedidos
+                    desde aquí.
+                </p>
+
+            </div>
+
+            <i class="bi bi-egg-fried"></i>
+
+        </div>
+
+
+        <div class="dashboard-client-grid">
+
+            <!-- RESERVAR -->
+            <a href="{% url 'crear_reserva' %}"
+               class="dashboard-client-card">
+
+                <div class="client-card-icon client-reservar">
+                    <i class="bi bi-calendar-plus"></i>
+                </div>
+
+                <h3>Reservar mesa</h3>
+
+                <p>
+                    Selecciona la fecha, hora
+                    y mesa para tu visita.
+                </p>
+
+                <span>
+                    Reservar ahora
+                    <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- MIS RESERVAS -->
+            <a href="{% url 'mis_reservas' %}"
+               class="dashboard-client-card">
+
+                <div class="client-card-icon client-mis-reservas">
+                    <i class="bi bi-calendar2-check"></i>
+                </div>
+
+                <h3>Mis reservas</h3>
+
+                <p>
+                    Consulta tus reservas
+                    y revisa su estado.
+                </p>
+
+                <span>
+                    Ver reservas
+                    <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- PEDIDO -->
+            <a href="{% url 'crear_pedido' %}"
+               class="dashboard-client-card">
+
+                <div class="client-card-icon client-pedido">
+                    <i class="bi bi-bag-plus"></i>
+                </div>
+
+                <h3>Hacer un pedido</h3>
+
+                <p>
+                    Realiza un nuevo pedido
+                    desde la plataforma.
+                </p>
+
+                <span>
+                    Nuevo pedido
+                    <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- MIS PEDIDOS -->
+            <a href="{% url 'mis_pedidos' %}"
+               class="dashboard-client-card">
+
+                <div class="client-card-icon client-mis-pedidos">
+                    <i class="bi bi-bag-check"></i>
+                </div>
+
+                <h3>Mis pedidos</h3>
+
+                <p>
+                    Consulta tus pedidos
+                    y comprueba su estado.
+                </p>
+
+                <span>
+                    Ver pedidos
+                    <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- FEEDBACK -->
+            <a href="{% url 'enviar_feedback' %}"
+               class="dashboard-client-card">
+
+                <div class="client-card-icon client-feedback">
+                    <i class="bi bi-chat-heart"></i>
+                </div>
+
+                <h3>Tu opinión</h3>
+
+                <p>
+                    Cuéntanos cómo podemos
+                    mejorar tu experiencia.
+                </p>
+
+                <span>
+                    Enviar opinión
+                    <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- MENÚ -->
+            <a href="{% url 'ver_menu' %}"
+               class="dashboard-client-card">
+
+                <div class="client-card-icon client-menu">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+
+                <h3>Ver menú</h3>
+
+                <p>
+                    Consulta la propuesta gastronómica
+                    de COMETE ESTE.
+                </p>
+
+                <span>
+                    Ir al menú
+                    <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             SIN ROL
+             ===================================================== -->
+
+        {% if rol == 'Sin rol' %}
+
+        <div class="dashboard-no-role">
+
+            <i class="bi bi-exclamation-circle"></i>
+
+            <h2>
+                Tu cuenta no tiene un rol asignado
+            </h2>
+
+            <p>
+                Contacta con un administrador para
+                poder acceder a las funciones del sistema.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

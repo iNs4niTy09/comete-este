@@ -1,0 +1,361 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Gestión de usuarios | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    ADMINISTRACIÓN
+                </span>
+
+                <h1>Gestión de usuarios</h1>
+
+                <p>
+                    Consulta los usuarios registrados y administra
+                    los roles asignados dentro del sistema.
+                </p>
+            </div>
+
+            <div class="gestion-header-actions">
+
+                <a href="{% url 'crear_usuario' %}"
+                   class="gestion-create-btn">
+
+                    <i class="bi bi-person-plus"></i>
+                    Nuevo usuario
+
+                </a>
+
+                <a href="{% url 'dashboard' %}"
+                   class="gestion-back">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver al panel
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% if usuarios %}
+
+        <!-- RESUMEN -->
+        <div class="usuarios-summary">
+
+            <div class="usuarios-summary-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <span>USUARIOS REGISTRADOS</span>
+
+                <strong>
+                    {{ usuarios|length }}
+                </strong>
+            </div>
+
+            <p>
+                Los roles determinan qué módulos puede
+                utilizar cada cuenta.
+            </p>
+
+        </div>
+
+
+        <!-- TABLA -->
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table">
+
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for usuario in usuarios %}
+
+                        <tr>
+
+                            <!-- USUARIO -->
+                            <td data-label="Usuario">
+
+                                <div class="usuario-name">
+
+                                    <div class="usuario-avatar">
+                                        {{ usuario.username|first|upper }}
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            {{ usuario.username }}
+                                        </strong>
+
+                                        {% if usuario.is_superuser %}
+                                            <small>
+                                                Superusuario
+                                            </small>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- NOMBRE -->
+                            <td data-label="Nombre">
+
+                                {% if usuario.first_name or usuario.last_name %}
+
+                                    <span class="usuario-fullname">
+                                        {{ usuario.first_name }}
+                                        {{ usuario.last_name }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="usuario-empty">
+                                        Sin nombre registrado
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- CORREO -->
+                            <td data-label="Correo">
+
+                                {% if usuario.email %}
+
+                                    <div class="usuario-email">
+                                        <i class="bi bi-envelope"></i>
+                                        {{ usuario.email }}
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="usuario-empty">
+                                        Sin correo
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ROL -->
+                            <td data-label="Rol">
+
+                                {% if usuario.is_superuser %}
+
+                                    <span class="usuario-role role-admin">
+                                        <i class="bi bi-shield-lock"></i>
+                                        Administrador
+                                    </span>
+
+                                {% elif usuario.groups.all %}
+
+                                    {% for grupo in usuario.groups.all %}
+
+                                        {% if grupo.name == 'Administrador' %}
+
+                                            <span class="usuario-role role-admin">
+                                                <i class="bi bi-shield-lock"></i>
+                                                Administrador
+                                            </span>
+
+                                        {% elif grupo.name == 'Empleado' %}
+
+                                            <span class="usuario-role role-empleado">
+                                                <i class="bi bi-person-workspace"></i>
+                                                Empleado
+                                            </span>
+
+                                        {% elif grupo.name == 'Cliente' %}
+
+                                            <span class="usuario-role role-cliente">
+                                                <i class="bi bi-person"></i>
+                                                Cliente
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="usuario-role role-sin-rol">
+                                                {{ grupo.name }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    {% empty %}
+
+                                        <span class="usuario-role role-sin-rol">
+                                            Sin rol
+                                        </span>
+
+                                    {% endfor %}
+
+                                {% else %}
+
+                                    <span class="usuario-role role-sin-rol">
+                                        Sin rol
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+                            <td data-label="Estado">
+
+                                {% if usuario.is_active %}
+
+                                    <span class="usuario-status usuario-activo">
+                                        <i class="bi bi-check-circle"></i>
+                                        Activo
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="usuario-status usuario-inactivo">
+                                        <i class="bi bi-clock"></i>
+                                        Inactivo
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td data-label="Acciones">
+
+                                {% if not usuario.is_superuser %}
+
+                                    <div class="gestion-actions">
+
+                                        <a href="{% url 'editar_usuario' usuario.id %}"
+                                        class="gestion-edit-btn">
+
+                                            <i class="bi bi-pencil"></i>
+                                            Editar rol
+
+                                        </a>
+
+
+                                        <form method="post"
+                                            action="{% url 'cambiar_estado_usuario' usuario.id %}">
+
+                                            {% csrf_token %}
+
+                                            {% if usuario.is_active %}
+
+                                                <button type="submit"
+                                                        class="gestion-btn gestion-btn-danger">
+
+                                                    <i class="bi bi-person-x"></i>
+                                                    Desactivar
+
+                                                </button>
+
+                                            {% else %}
+
+                                                <button type="submit"
+                                                        class="gestion-btn gestion-btn-success">
+
+                                                    <i class="bi bi-person-check"></i>
+                                                    Activar
+
+                                                </button>
+
+                                            {% endif %}
+
+                                        </form>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <span class="gestion-finalizada">
+                                        Protegido
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="gestion-empty">
+
+            <div class="gestion-empty-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <h2>
+                No hay usuarios registrados
+            </h2>
+
+            <p>
+                Los usuarios creados en el sistema
+                aparecerán en esta sección.
+            </p>
+
+            <a href="{% url 'crear_usuario' %}"
+               class="gestion-create-btn">
+
+                <i class="bi bi-person-plus"></i>
+                Crear usuario
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="gestion-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

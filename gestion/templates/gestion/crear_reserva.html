@@ -1,0 +1,230 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Reservar mesa | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="reserva-page">
+    <div class="container">
+
+        <div class="reserva-header">
+            <span class="restaurant-label">RESERVAS</span>
+            <h1>Reserva tu mesa</h1>
+            <p>
+                Elige la mesa, fecha y hora que prefieras.
+                Nosotros nos encargamos del resto.
+            </p>
+        </div>
+
+        <div class="reserva-layout">
+
+            <!-- FORMULARIO -->
+            <div class="reserva-card">
+
+                {% if form.non_field_errors %}
+                    <div class="reserva-error-general">
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <form method="post" class="reserva-form">
+                    {% csrf_token %}
+
+                    <!-- MESA -->
+                    <div class="reserva-field reserva-field-full">
+
+                        <label for="{{ form.mesa.id_for_label }}">
+                            <i class="bi bi-shop"></i>
+                            Mesa
+                        </label>
+
+                        {{ form.mesa }}
+
+                        {% for error in form.mesa.errors %}
+                            <span class="reserva-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- FECHA Y HORA -->
+                    <div class="reserva-form-row">
+
+                        <div class="reserva-field">
+
+                            <label for="{{ form.fecha.id_for_label }}">
+                                <i class="bi bi-calendar3"></i>
+                                Fecha
+                            </label>
+
+                            {{ form.fecha }}
+
+                            {% for error in form.fecha.errors %}
+                                <span class="reserva-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="reserva-field">
+
+                            <label for="{{ form.hora.id_for_label }}">
+                                <i class="bi bi-clock"></i>
+                                Hora
+                            </label>
+
+                            {{ form.hora }}
+
+                            {% for error in form.hora.errors %}
+                                <span class="reserva-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSONAS -->
+                    <div class="reserva-field reserva-field-full">
+
+                        <label for="{{ form.cantidad_personas.id_for_label }}">
+                            <i class="bi bi-people"></i>
+                            Número de personas
+                        </label>
+
+                        {{ form.cantidad_personas }}
+
+                        {% for error in form.cantidad_personas.errors %}
+                            <span class="reserva-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- OBSERVACIONES -->
+                    <div class="reserva-field reserva-field-full">
+
+                        <label for="{{ form.observaciones.id_for_label }}">
+                            <i class="bi bi-chat-left-text"></i>
+                            Observaciones
+                        </label>
+
+                        {{ form.observaciones }}
+
+                        <span class="reserva-help">
+                            Opcional. Puedes indicarnos alguna consideración
+                            relacionada con tu reserva.
+                        </span>
+
+                        {% for error in form.observaciones.errors %}
+                            <span class="reserva-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="reserva-actions">
+
+                        <a href="{% url 'dashboard' %}"
+                           class="reserva-back">
+                            <i class="bi bi-arrow-left"></i>
+                            Volver al panel
+                        </a>
+
+                        <button type="submit"
+                                class="reserva-submit">
+                            <i class="bi bi-calendar-check"></i>
+                            Confirmar reserva
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PANEL LATERAL -->
+            <aside class="reserva-info">
+
+                <div class="reserva-info-icon">
+                    <i class="bi bi-calendar2-heart"></i>
+                </div>
+
+                <span>COMETE ESTE</span>
+
+                <h2>
+                    Te esperamos
+                </h2>
+
+                <p>
+                    Completa los datos de la reserva para asegurar
+                    tu mesa.
+                </p>
+
+
+                <div class="reserva-info-item">
+
+                    <i class="bi bi-calendar-check"></i>
+
+                    <div>
+                        <strong>Elige la fecha</strong>
+                        <small>
+                            Selecciona el día en que quieres visitarnos.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="reserva-info-item">
+
+                    <i class="bi bi-clock"></i>
+
+                    <div>
+                        <strong>Selecciona la hora</strong>
+                        <small>
+                            Indica el horario de tu reserva.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="reserva-info-item">
+
+                    <i class="bi bi-people"></i>
+
+                    <div>
+                        <strong>Indica los comensales</strong>
+                        <small>
+                            La capacidad disponible depende de la mesa.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

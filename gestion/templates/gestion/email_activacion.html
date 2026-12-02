@@ -1,0 +1,15 @@
+Hola {{ user.first_name|default:user.username }},
+
+Gracias por crear tu cuenta en COMETE ESTE.
+
+Tu cuenta todavía está pendiente de activación.
+
+Para confirmar tu correo electrónico y activar la cuenta, abre el siguiente enlace:
+
+{{ protocol }}://{{ domain }}{% url 'activar_cuenta' uidb64=uid token=token %}
+
+Una vez activada, podrás iniciar sesión y acceder a tus reservas, pedidos y demás funciones de COMETE ESTE.
+
+Si no has creado esta cuenta, puedes ignorar este mensaje.
+
+COMETE ESTE

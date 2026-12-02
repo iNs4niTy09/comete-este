@@ -1,0 +1,286 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Registrar venta | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-form-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-form-header">
+
+            <div>
+                <span class="gestion-label">
+                    VENTAS
+                </span>
+
+                <h1>Registrar venta</h1>
+
+                <p>
+                    Registra una nueva venta e incorpora
+                    la información de pago y su comprobante.
+                </p>
+            </div>
+
+            <a href="{% url 'listar_ventas' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a ventas
+
+            </a>
+
+        </div>
+
+
+        <div class="gestion-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="gestion-form-card">
+
+                {% if form.non_field_errors %}
+
+                    <div class="gestion-form-error">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="gestion-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- MONTO -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.monto.id_for_label }}">
+                            <i class="bi bi-cash-stack"></i>
+                            Monto de la venta
+                        </label>
+
+                        {{ form.monto }}
+
+                        <span class="gestion-form-help">
+                            Ingresa el valor total de la venta.
+                        </span>
+
+                        {% for error in form.monto.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- MÉTODO DE PAGO -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.metodo_pago.id_for_label }}">
+                            <i class="bi bi-credit-card"></i>
+                            Método de pago
+                        </label>
+
+                        {{ form.metodo_pago }}
+
+                        {% for error in form.metodo_pago.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- NÚMERO BOLETA -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.numero_boleta.id_for_label }}">
+                            <i class="bi bi-receipt"></i>
+                            Número de boleta
+                        </label>
+
+                        {{ form.numero_boleta }}
+
+                        <span class="gestion-form-help">
+                            Este campo puede quedar vacío si no existe
+                            un número de comprobante.
+                        </span>
+
+                        {% for error in form.numero_boleta.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- IMAGEN BOLETA -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.imagen_boleta.id_for_label }}">
+                            <i class="bi bi-image"></i>
+                            Evidencia de la boleta
+                        </label>
+
+                        <div class="venta-upload">
+                            {{ form.imagen_boleta }}
+                        </div>
+
+                        <span class="gestion-form-help">
+                            Formatos admitidos: JPG o PNG.
+                            Tamaño máximo: 5 MB.
+                        </span>
+
+                        {% for error in form.imagen_boleta.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- OBSERVACIONES -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.observaciones.id_for_label }}">
+                            <i class="bi bi-chat-left-text"></i>
+                            Observaciones
+                        </label>
+
+                        {{ form.observaciones }}
+
+                        <span class="gestion-form-help">
+                            Puedes añadir información adicional
+                            relacionada con la venta.
+                        </span>
+
+                        {% for error in form.observaciones.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+                    <div class="gestion-form-actions">
+
+                        <a href="{% url 'listar_ventas' %}"
+                           class="gestion-form-cancel">
+
+                            Cancelar
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="gestion-form-submit"
+                        >
+
+                            <i class="bi bi-check-circle"></i>
+                            Registrar venta
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- INFORMACIÓN LATERAL -->
+            <aside class="gestion-form-info">
+
+                <div class="gestion-form-info-icon">
+                    <i class="bi bi-receipt-cutoff"></i>
+                </div>
+
+                <span>
+                    REGISTRO DE VENTA
+                </span>
+
+                <h2>
+                    Mantén las ventas al día
+                </h2>
+
+                <p>
+                    Cada venta registrada alimenta los indicadores
+                    y reportes del sistema de COMETE ESTE.
+                </p>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-cash-stack"></i>
+
+                    <div>
+                        <strong>Monto</strong>
+
+                        <small>
+                            Debe corresponder al total
+                            de la transacción.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-credit-card"></i>
+
+                    <div>
+                        <strong>Método de pago</strong>
+
+                        <small>
+                            Efectivo, débito, crédito
+                            o transferencia.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-image"></i>
+
+                    <div>
+                        <strong>Evidencia</strong>
+
+                        <small>
+                            Puedes adjuntar una imagen
+                            JPG o PNG de la boleta.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,312 @@
+{% extends 'gestion/base.html' %}
+{% load static %}
+
+{% block title %}COMETE ESTE | Restaurante{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="restaurant-hero">
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+            <span class="restaurant-label">
+                RESTAURANTE · COMIDA CASERA
+            </span>
+
+            <h1 class="restaurant-title">
+                El sabor que estabas buscando.
+            </h1>
+
+            <p class="restaurant-description">
+                Almuerzos, sandwiches, pescados, carnes y mucho más.
+                Disfruta de COMETE ESTE y reserva tu mesa directamente
+                desde nuestra web.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'crear_reserva' %}"
+                       class="btn restaurant-btn-primary">
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Reservar una mesa
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="btn restaurant-btn-primary">
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Reservar una mesa
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'ver_menu' %}"
+                   class="btn restaurant-btn-secondary">
+                    Ver nuestro menú
+                </a>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-6 text-center">
+
+            <div class="restaurant-logo-container">
+
+                <img
+                    src="{% static 'gestion/img/logo.png' %}"
+                    alt="Logo de COMETE ESTE"
+                    class="restaurant-main-logo"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PRESENTACIÓN -->
+<section class="restaurant-section">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+            <div class="restaurant-local-image">
+
+                <img
+                    src="{% static 'gestion/img/local.png' %}"
+                    alt="Exterior del restaurante COMETE ESTE"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-6">
+
+            <span class="restaurant-label">
+                SOBRE NOSOTROS
+            </span>
+
+            <h2 class="restaurant-section-title">
+                Una propuesta para disfrutar todos los días
+            </h2>
+
+            <p class="restaurant-text">
+                En COMETE ESTE encontrarás distintas alternativas para
+                disfrutar de un buen almuerzo, desde sandwiches hasta
+                pescados y carnes.
+            </p>
+
+            <p class="restaurant-text">
+                Nuestra plataforma también te permite consultar el menú,
+                reservar una mesa y gestionar tus pedidos desde un mismo
+                lugar.
+            </p>
+
+            <a href="{% url 'ver_menu' %}"
+               class="restaurant-text-link">
+                Conoce nuestro menú
+                <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORÍAS -->
+<section class="restaurant-section text-center">
+
+    <span class="restaurant-label">
+        NUESTRA COCINA
+    </span>
+
+    <h2 class="restaurant-section-title mb-5">
+        ¿Qué te apetece hoy?
+    </h2>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="food-category-card">
+
+                <div class="food-icon">
+                    <i class="bi bi-egg-fried"></i>
+                </div>
+
+                <h4>Almuerzos</h4>
+
+                <p>
+                    Alternativas para disfrutar de una comida completa.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="food-category-card">
+
+                <div class="food-icon">
+                    <i class="bi bi-grid"></i>
+                </div>
+
+                <h4>Sandwiches</h4>
+
+                <p>
+                    Una opción rápida y sabrosa para cualquier momento.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="food-category-card">
+
+                <div class="food-icon">
+                    <i class="bi bi-stars"></i>
+                </div>
+
+                <h4>Pescados y carnes</h4>
+
+                <p>
+                    Diferentes preparaciones dentro de nuestra propuesta.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LLAMADA A RESERVAR -->
+<section class="reservation-banner">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <span class="reservation-small">
+                TE ESPERAMOS
+            </span>
+
+            <h2>
+                ¿Vienes a comer?
+            </h2>
+
+            <p>
+                Reserva tu mesa online de forma rápida.
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'crear_reserva' %}"
+                   class="btn reservation-button">
+                    Reservar mesa
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'registro_cliente' %}"
+                   class="btn reservation-button">
+                    Crear cuenta
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACCESO CLIENTE -->
+{% if user.is_authenticated %}
+
+<section class="customer-actions">
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+
+            <a href="{% url 'mis_reservas' %}"
+               class="customer-action-card">
+
+                <i class="bi bi-calendar2-check"></i>
+
+                <div>
+                    <strong>Mis reservas</strong>
+                    <span>Consulta tus próximas reservas</span>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <a href="{% url 'mis_pedidos' %}"
+               class="customer-action-card">
+
+                <i class="bi bi-bag-check"></i>
+
+                <div>
+                    <strong>Mis pedidos</strong>
+                    <span>Consulta el estado de tus pedidos</span>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <a href="{% url 'dashboard' %}"
+               class="customer-action-card">
+
+                <i class="bi bi-person-circle"></i>
+
+                <div>
+                    <strong>Mi panel</strong>
+                    <span>Accede a todas tus funciones</span>
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

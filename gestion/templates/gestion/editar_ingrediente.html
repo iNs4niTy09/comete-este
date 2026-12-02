@@ -1,0 +1,275 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Editar ingrediente | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-form-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-form-header">
+
+            <div>
+                <span class="gestion-label">
+                    INVENTARIO
+                </span>
+
+                <h1>Editar ingrediente</h1>
+
+                <p>
+                    Modifica el stock y la configuración de
+                    <strong>{{ ingrediente.nombre }}</strong>.
+                </p>
+            </div>
+
+            <a href="{% url 'gestionar_inventario' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver al inventario
+
+            </a>
+
+        </div>
+
+
+        <div class="gestion-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="gestion-form-card">
+
+                {% if form.non_field_errors %}
+                    <div class="gestion-form-error">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                {% endif %}
+
+
+                <form method="post"
+                      class="gestion-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- NOMBRE -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.nombre.id_for_label }}">
+                            <i class="bi bi-basket2"></i>
+                            Nombre del ingrediente
+                        </label>
+
+                        {{ form.nombre }}
+
+                        {% for error in form.nombre.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CANTIDAD Y UNIDAD -->
+                    <div class="gestion-form-row">
+
+                        <div class="gestion-form-field">
+
+                            <label for="{{ form.cantidad.id_for_label }}">
+                                <i class="bi bi-box"></i>
+                                Stock actual
+                            </label>
+
+                            {{ form.cantidad }}
+
+                            {% for error in form.cantidad.errors %}
+                                <span class="gestion-form-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="gestion-form-field">
+
+                            <label for="{{ form.unidad.id_for_label }}">
+                                <i class="bi bi-rulers"></i>
+                                Unidad
+                            </label>
+
+                            {{ form.unidad }}
+
+                            {% for error in form.unidad.errors %}
+                                <span class="gestion-form-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STOCK MÍNIMO -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.stock_minimo.id_for_label }}">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Stock mínimo
+                        </label>
+
+                        {{ form.stock_minimo }}
+
+                        <span class="gestion-form-help">
+                            Cuando el stock actual sea igual o inferior
+                            a este valor, el ingrediente aparecerá como
+                            stock crítico.
+                        </span>
+
+                        {% for error in form.stock_minimo.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACTIVO -->
+                    <div class="gestion-switch">
+
+                        {{ form.activo }}
+
+                        <label for="{{ form.activo.id_for_label }}">
+
+                            <strong>
+                                Ingrediente activo
+                            </strong>
+
+                            <span>
+                                Desactívalo si quieres conservar el
+                                registro pero dejar de utilizarlo
+                                temporalmente.
+                            </span>
+
+                        </label>
+
+                        {% for error in form.activo.errors %}
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+                    <div class="gestion-form-actions">
+
+                        <a href="{% url 'gestionar_inventario' %}"
+                           class="gestion-form-cancel">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="gestion-form-submit">
+
+                            <i class="bi bi-floppy"></i>
+                            Guardar cambios
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- INFORMACIÓN LATERAL -->
+            <aside class="gestion-form-info">
+
+                <div class="gestion-form-info-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+
+                <span>INVENTARIO</span>
+
+                <h2>
+                    Actualiza las existencias
+                </h2>
+
+                <p>
+                    Mantén la información del ingrediente
+                    actualizada para que los indicadores del
+                    negocio reflejen correctamente el inventario.
+                </p>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <div>
+                        <strong>Stock actual</strong>
+
+                        <small>
+                            Registra la cantidad disponible
+                            actualmente.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-exclamation-triangle"></i>
+
+                    <div>
+                        <strong>Stock crítico</strong>
+
+                        <small>
+                            El mínimo permite identificar
+                            ingredientes que requieren reposición.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-toggle-on"></i>
+
+                    <div>
+                        <strong>Disponibilidad</strong>
+
+                        <small>
+                            Puedes activar o desactivar el ingrediente
+                            sin eliminar su registro.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

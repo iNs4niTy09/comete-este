@@ -1,0 +1,466 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Reporte de ventas | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="reporte-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    ANÁLISIS DE VENTAS
+                </span>
+
+                <h1>Reporte de ventas</h1>
+
+                <p>
+                    Analiza los ingresos registrados y consulta
+                    el comportamiento de las ventas por periodo.
+                </p>
+            </div>
+
+            <div class="gestion-header-actions">
+
+                <a href="{% url 'listar_ventas' %}"
+                   class="gestion-back">
+
+                    <i class="bi bi-receipt"></i>
+                    Ver ventas
+
+                </a>
+
+                <a href="{% url 'dashboard' %}"
+                   class="gestion-back">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver al panel
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FILTROS
+             ===================================================== -->
+
+        <div class="reporte-filter">
+
+            <div class="reporte-filter-title">
+
+                <i class="bi bi-funnel"></i>
+
+                <div>
+                    <strong>Filtrar por período</strong>
+
+                    <span>
+                        Selecciona un rango de fechas para analizar
+                        solamente esas ventas.
+                    </span>
+                </div>
+
+            </div>
+
+
+            <form method="get"
+                  class="reporte-filter-form">
+
+                <div class="reporte-filter-field">
+
+                    <label for="fecha_desde">
+                        Desde
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha_desde"
+                        name="fecha_desde"
+                        value="{{ fecha_desde|default:'' }}"
+                    >
+
+                </div>
+
+
+                <div class="reporte-filter-field">
+
+                    <label for="fecha_hasta">
+                        Hasta
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha_hasta"
+                        name="fecha_hasta"
+                        value="{{ fecha_hasta|default:'' }}"
+                    >
+
+                </div>
+
+
+                <button type="submit"
+                        class="reporte-filter-submit">
+
+                    <i class="bi bi-search"></i>
+                    Aplicar
+
+                </button>
+
+
+                <a href="{% url 'reporte_ventas' %}"
+                   class="reporte-filter-clear">
+
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Limpiar
+
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- =====================================================
+             INDICADORES
+             ===================================================== -->
+
+        <div class="reporte-section-title">
+
+            <span>RESUMEN</span>
+
+            <h2>Resultados del período</h2>
+
+        </div>
+
+
+        <div class="reporte-stats">
+
+            <!-- CANTIDAD -->
+            <div class="reporte-stat">
+
+                <div class="reporte-stat-icon stat-count">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <div>
+                    <span>VENTAS REGISTRADAS</span>
+
+                    <strong>
+                        {{ resumen.total_ventas|default:"0" }}
+                    </strong>
+
+                    <small>
+                        Número de transacciones
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL -->
+            <div class="reporte-stat">
+
+                <div class="reporte-stat-icon stat-income">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+
+                <div>
+                    <span>TOTAL VENDIDO</span>
+
+                    <strong>
+                        ${{ resumen.monto_total|default:"0" }}
+                    </strong>
+
+                    <small>
+                        Ingresos registrados
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- PROMEDIO -->
+            <div class="reporte-stat">
+
+                <div class="reporte-stat-icon stat-average">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <div>
+                    <span>PROMEDIO POR VENTA</span>
+
+                    <strong>
+                        ${{ resumen.promedio_venta|default:"0" }}
+                    </strong>
+
+                    <small>
+                        Valor medio por transacción
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MÉTODOS DE PAGO
+             ===================================================== -->
+
+        <div class="reporte-section-title">
+
+            <span>DISTRIBUCIÓN</span>
+
+            <h2>Ventas por método de pago</h2>
+
+        </div>
+
+
+        {% if por_metodo %}
+
+        <div class="reporte-metodos-grid">
+
+            {% for metodo in por_metodo %}
+
+            <div class="reporte-metodo-card">
+
+                <div class="reporte-metodo-icon">
+
+                    {% if metodo.metodo_pago == 'efectivo' %}
+                        <i class="bi bi-cash"></i>
+
+                    {% elif metodo.metodo_pago == 'debito' %}
+                        <i class="bi bi-credit-card"></i>
+
+                    {% elif metodo.metodo_pago == 'credito' %}
+                        <i class="bi bi-credit-card-2-front"></i>
+
+                    {% elif metodo.metodo_pago == 'transferencia' %}
+                        <i class="bi bi-bank"></i>
+
+                    {% else %}
+                        <i class="bi bi-wallet2"></i>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="reporte-metodo-name">
+                    {{ metodo.metodo_pago|title }}
+                </div>
+
+
+                <div class="reporte-metodo-data">
+
+                    <div>
+                        <span>Ventas</span>
+
+                        <strong>
+                            {{ metodo.cantidad }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Total</span>
+
+                        <strong>
+                            ${{ metodo.total }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="reporte-empty-small">
+
+            <i class="bi bi-wallet2"></i>
+
+            <span>
+                No hay información de métodos de pago
+                para este período.
+            </span>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             DETALLE
+             ===================================================== -->
+
+        <div class="reporte-section-title">
+
+            <span>DETALLE</span>
+
+            <h2>Ventas del período</h2>
+
+        </div>
+
+
+        {% if ventas %}
+
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Registrada por</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for venta in ventas %}
+
+                        <tr>
+
+                            <td>
+
+                                <div class="venta-fecha">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <div>
+                                        <strong>
+                                            {{ venta.fecha|date:"d/m/Y" }}
+                                        </strong>
+
+                                        <small>
+                                            {{ venta.fecha|date:"H:i" }}
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="venta-monto">
+                                    ${{ venta.monto }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                {% if venta.metodo_pago == 'efectivo' %}
+
+                                    <span class="metodo-pago metodo-efectivo">
+                                        <i class="bi bi-cash"></i>
+                                        Efectivo
+                                    </span>
+
+                                {% elif venta.metodo_pago == 'debito' %}
+
+                                    <span class="metodo-pago metodo-tarjeta">
+                                        <i class="bi bi-credit-card"></i>
+                                        Débito
+                                    </span>
+
+                                {% elif venta.metodo_pago == 'credito' %}
+
+                                    <span class="metodo-pago metodo-tarjeta">
+                                        <i class="bi bi-credit-card-2-front"></i>
+                                        Crédito
+                                    </span>
+
+                                {% elif venta.metodo_pago == 'transferencia' %}
+
+                                    <span class="metodo-pago metodo-transferencia">
+                                        <i class="bi bi-bank"></i>
+                                        Transferencia
+                                    </span>
+
+                                {% else %}
+
+                                    {{ venta.get_metodo_pago_display }}
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="gestion-user">
+
+                                    <div class="gestion-user-icon">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+
+                                    <strong>
+                                        {{ venta.registrada_por.username }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="reporte-empty-small">
+
+            <i class="bi bi-receipt"></i>
+
+            <span>
+                No existen ventas para el período seleccionado.
+            </span>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- PIE -->
+        <div class="gestion-footer">
+
+            <a href="{% url 'listar_ventas' %}">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a ventas
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,322 @@
+{% extends 'gestion/base.html' %}
+{% load static %}
+
+{% block title %}Crear cuenta | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="registro-page">
+
+    <div class="container">
+
+        <div class="registro-container">
+
+            <!-- LADO FORMULARIO -->
+            <div class="registro-form-side">
+
+                <span class="registro-label">
+                    NUEVA CUENTA
+                </span>
+
+                <h1>Únete a COMETE ESTE</h1>
+
+                <p class="registro-description">
+                    Crea tu cuenta para reservar mesas,
+                    realizar pedidos y gestionar tus visitas.
+                </p>
+
+
+                <!-- ERRORES GENERALES -->
+                {% if form.non_field_errors %}
+
+                    <div class="registro-error-general">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="registro-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- USUARIO -->
+                    <div class="registro-field">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Nombre de usuario
+                        </label>
+
+                        <div class="registro-input-wrapper">
+
+                            <i class="bi bi-person"></i>
+
+                            {{ form.username }}
+
+                        </div>
+
+                        {% if form.username.help_text %}
+                            <span class="registro-help">
+                                {{ form.username.help_text }}
+                            </span>
+                        {% endif %}
+
+                        {% for error in form.username.errors %}
+                            <span class="registro-field-error">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- NOMBRE Y APELLIDO -->
+                    <div class="registro-row">
+
+                        <div class="registro-field">
+
+                            <label for="{{ form.first_name.id_for_label }}">
+                                Nombre
+                            </label>
+
+                            <div class="registro-input-wrapper">
+
+                                <i class="bi bi-person-vcard"></i>
+
+                                {{ form.first_name }}
+
+                            </div>
+
+                            {% for error in form.first_name.errors %}
+                                <span class="registro-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="registro-field">
+
+                            <label for="{{ form.last_name.id_for_label }}">
+                                Apellido
+                            </label>
+
+                            <div class="registro-input-wrapper">
+
+                                <i class="bi bi-person-vcard"></i>
+
+                                {{ form.last_name }}
+
+                            </div>
+
+                            {% for error in form.last_name.errors %}
+                                <span class="registro-field-error">
+                                    {{ error }}
+                                </span>
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CORREO -->
+                    <div class="registro-field">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Correo electrónico
+                        </label>
+
+                        <div class="registro-input-wrapper">
+
+                            <i class="bi bi-envelope"></i>
+
+                            {{ form.email }}
+
+                        </div>
+
+                        {% for error in form.email.errors %}
+                            <span class="registro-field-error">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CONTRASEÑA -->
+                    <div class="registro-field">
+
+                        <label for="{{ form.password1.id_for_label }}">
+                            Contraseña
+                        </label>
+
+                        <div class="registro-input-wrapper">
+
+                            <i class="bi bi-lock"></i>
+
+                            {{ form.password1 }}
+
+                        </div>
+
+                        {% if form.password1.help_text %}
+                            <div class="registro-password-help">
+                                {{ form.password1.help_text|safe }}
+                            </div>
+                        {% endif %}
+
+                        {% for error in form.password1.errors %}
+                            <span class="registro-field-error">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CONFIRMAR CONTRASEÑA -->
+                    <div class="registro-field">
+
+                        <label for="{{ form.password2.id_for_label }}">
+                            Confirmar contraseña
+                        </label>
+
+                        <div class="registro-input-wrapper">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            {{ form.password2 }}
+
+                        </div>
+
+                        {% for error in form.password2.errors %}
+                            <span class="registro-field-error">
+                                <i class="bi bi-exclamation-circle"></i>
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- AVISO ACTIVACIÓN -->
+                    <div class="registro-activation-info">
+
+                        <i class="bi bi-envelope-check"></i>
+
+                        <div>
+                            <strong>Verificación por correo</strong>
+
+                            <span>
+                                Después de registrarte tendrás que
+                                activar tu cuenta mediante el enlace
+                                de confirmación.
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÓN -->
+                    <button
+                        type="submit"
+                        class="registro-submit"
+                    >
+
+                        Crear mi cuenta
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <div class="registro-login">
+
+                    <span>
+                        ¿Ya tienes una cuenta?
+                    </span>
+
+                    <a href="{% url 'login' %}">
+                        Iniciar sesión
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LADO MARCA -->
+            <div class="registro-brand-side">
+
+                <div class="registro-brand-content">
+
+                    <div class="registro-logo-circle">
+
+                        <img
+                            src="{% static 'gestion/img/logo.png' %}"
+                            alt="Logo COMETE ESTE"
+                        >
+
+                    </div>
+
+                    <span>
+                        RESTAURANTE
+                    </span>
+
+                    <h2>
+                        COMETE ESTE
+                    </h2>
+
+                    <p>
+                        Crea tu cuenta y disfruta de una forma
+                        más sencilla de reservar y realizar
+                        tus pedidos.
+                    </p>
+
+
+                    <div class="registro-benefits">
+
+                        <div>
+                            <i class="bi bi-calendar-check"></i>
+                            <span>Reserva mesas online</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-bag-check"></i>
+                            <span>Gestiona tus pedidos</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-person-check"></i>
+                            <span>Consulta tu actividad</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Activa tu cuenta | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="activation-page">
+    <div class="container">
+
+        <div class="activation-card">
+
+            <div class="activation-icon activation-pending">
+                <i class="bi bi-envelope-check"></i>
+            </div>
+
+            <span class="activation-label">
+                UN ÚLTIMO PASO
+            </span>
+
+            <h1>Revisa tu correo</h1>
+
+            <p class="activation-description">
+                Tu cuenta ha sido registrada y está pendiente
+                de activación.
+            </p>
+
+
+            <div class="activation-message">
+
+                <i class="bi bi-envelope"></i>
+
+                <div>
+
+                    <strong>
+                        Hemos enviado un enlace de activación
+                    </strong>
+
+                    <span>
+                        Abre el mensaje de COMETE ESTE y pulsa
+                        el enlace para confirmar tu cuenta.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="activation-steps">
+
+                <div>
+                    <span>1</span>
+
+                    <p>
+                        Revisa tu bandeja de entrada.
+                    </p>
+                </div>
+
+
+                <i class="bi bi-chevron-right"></i>
+
+
+                <div>
+                    <span>2</span>
+
+                    <p>
+                        Abre el enlace de activación.
+                    </p>
+                </div>
+
+
+                <i class="bi bi-chevron-right"></i>
+
+
+                <div>
+                    <span>3</span>
+
+                    <p>
+                        Inicia sesión en tu cuenta.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="activation-warning">
+
+                <i class="bi bi-info-circle"></i>
+
+                <span>
+                    Si no encuentras el mensaje, revisa también
+                    tu carpeta de correo no deseado o spam.
+                </span>
+
+            </div>
+
+
+            <div class="activation-actions">
+
+                <a href="{% url 'inicio' %}"
+                   class="activation-secondary">
+
+                    <i class="bi bi-house"></i>
+                    Volver al inicio
+
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="activation-primary">
+
+                    Ir a iniciar sesión
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

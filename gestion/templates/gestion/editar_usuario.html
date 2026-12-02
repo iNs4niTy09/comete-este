@@ -1,0 +1,235 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Editar usuario | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-form-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-form-header">
+
+            <div>
+                <span class="gestion-label">
+                    USUARIOS
+                </span>
+
+                <h1>Editar usuario</h1>
+
+                <p>
+                    Modifica el rol asignado a
+                    <strong>{{ usuario_editado.username }}</strong>.
+                </p>
+            </div>
+
+            <a href="{% url 'gestionar_usuarios' %}"
+               class="gestion-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Volver a usuarios
+
+            </a>
+
+        </div>
+
+
+        <div class="gestion-form-layout">
+
+            <!-- FORMULARIO -->
+            <div class="gestion-form-card">
+
+                <!-- USUARIO -->
+                <div class="usuario-edit-profile">
+
+                    <div class="usuario-edit-avatar">
+                        {{ usuario_editado.username|first|upper }}
+                    </div>
+
+                    <div>
+                        <span>USUARIO</span>
+
+                        <strong>
+                            {{ usuario_editado.username }}
+                        </strong>
+
+                        {% if usuario_editado.first_name or usuario_editado.last_name %}
+                            <small>
+                                {{ usuario_editado.first_name }}
+                                {{ usuario_editado.last_name }}
+                            </small>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="gestion-form-error">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="gestion-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- ROL -->
+                    <div class="gestion-form-field">
+
+                        <label for="{{ form.rol.id_for_label }}">
+                            <i class="bi bi-person-badge"></i>
+                            Rol asignado
+                        </label>
+
+                        {{ form.rol }}
+
+                        <span class="gestion-form-help">
+                            Al guardar, los permisos del usuario
+                            cambiarán según el nuevo rol seleccionado.
+                        </span>
+
+                        {% for error in form.rol.errors %}
+
+                            <span class="gestion-form-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- AVISO -->
+                    <div class="usuario-role-warning">
+
+                        <i class="bi bi-shield-exclamation"></i>
+
+                        <div>
+                            <strong>
+                                Cambio de permisos
+                            </strong>
+
+                            <span>
+                                Asegúrate de asignar únicamente los
+                                permisos que esta cuenta necesita.
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+                    <div class="gestion-form-actions">
+
+                        <a href="{% url 'gestionar_usuarios' %}"
+                           class="gestion-form-cancel">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit"
+                                class="gestion-form-submit">
+
+                            <i class="bi bi-floppy"></i>
+                            Guardar rol
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PANEL LATERAL -->
+            <aside class="gestion-form-info">
+
+                <div class="gestion-form-info-icon">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+
+                <span>
+                    CONTROL DE ACCESO
+                </span>
+
+                <h2>
+                    Permisos del usuario
+                </h2>
+
+                <p>
+                    El rol define qué módulos y operaciones
+                    estarán disponibles para esta cuenta.
+                </p>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-shield-lock"></i>
+
+                    <div>
+                        <strong>Administrador</strong>
+
+                        <small>
+                            Acceso a las funciones administrativas
+                            del sistema.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-person-workspace"></i>
+
+                    <div>
+                        <strong>Empleado</strong>
+
+                        <small>
+                            Funciones necesarias para la operación
+                            diaria del restaurante.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="gestion-info-item">
+
+                    <i class="bi bi-person"></i>
+
+                    <div>
+                        <strong>Cliente</strong>
+
+                        <small>
+                            Acceso a reservas, pedidos y funciones
+                            orientadas al cliente.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

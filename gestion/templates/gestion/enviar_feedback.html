@@ -1,0 +1,180 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Tu opinión | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="feedback-page">
+    <div class="container">
+
+        <div class="feedback-container">
+
+            <div class="feedback-form-side">
+
+                <span class="restaurant-label">
+                    TU OPINIÓN
+                </span>
+
+                <h1>¿Cómo fue tu experiencia?</h1>
+
+                <p class="feedback-description">
+                    Tu opinión nos ayuda a identificar qué estamos
+                    haciendo bien y qué podemos mejorar.
+                </p>
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="reserva-error-general">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="post"
+                      class="feedback-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- PUNTUACIÓN -->
+                    <div class="feedback-field">
+
+                        <label for="{{ form.puntuacion.id_for_label }}">
+                            <i class="bi bi-star"></i>
+                            Calificación
+                        </label>
+
+                        <p class="feedback-field-description">
+                            Valora tu experiencia de 1 a 5 estrellas.
+                        </p>
+
+                        {{ form.puntuacion }}
+
+                        {% for error in form.puntuacion.errors %}
+
+                            <span class="registro-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- COMENTARIO -->
+                    <div class="feedback-field">
+
+                        <label for="{{ form.comentario.id_for_label }}">
+                            <i class="bi bi-chat-heart"></i>
+                            Comentario
+                        </label>
+
+                        <p class="feedback-field-description">
+                            Cuéntanos qué te gustó o qué podríamos mejorar.
+                        </p>
+
+                        {{ form.comentario }}
+
+                        {% for error in form.comentario.errors %}
+
+                            <span class="registro-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="feedback-actions">
+
+                        <a href="{% url 'dashboard' %}"
+                           class="feedback-cancel">
+
+                            Ahora no
+
+                        </a>
+
+                        <button type="submit"
+                                class="feedback-submit">
+
+                            <i class="bi bi-send"></i>
+                            Enviar opinión
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PANEL DERECHO -->
+            <aside class="feedback-info">
+
+                <div class="feedback-info-icon">
+                    <i class="bi bi-chat-heart"></i>
+                </div>
+
+                <span>COMETE ESTE</span>
+
+                <h2>
+                    Queremos seguir mejorando
+                </h2>
+
+                <p>
+                    Los comentarios de nuestros clientes
+                    nos permiten conocer mejor su experiencia.
+                </p>
+
+
+                <div class="feedback-info-item">
+
+                    <i class="bi bi-star"></i>
+
+                    <div>
+                        <strong>Califica</strong>
+
+                        <small>
+                            Selecciona una puntuación entre
+                            1 y 5.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="feedback-info-item">
+
+                    <i class="bi bi-chat-left-text"></i>
+
+                    <div>
+                        <strong>Cuéntanos tu experiencia</strong>
+
+                        <small>
+                            Puedes indicarnos qué aspectos
+                            deberíamos mejorar.
+                        </small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

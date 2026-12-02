@@ -1,0 +1,305 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Ventas | COMETE ESTE{% endblock %}
+
+{% block content %}
+
+<section class="gestion-page">
+    <div class="container">
+
+        <!-- CABECERA -->
+        <div class="gestion-header">
+
+            <div>
+                <span class="gestion-label">
+                    VENTAS
+                </span>
+
+                <h1>Ventas registradas</h1>
+
+                <p>
+                    Consulta las ventas registradas y revisa
+                    sus métodos de pago y comprobantes.
+                </p>
+            </div>
+
+
+            <div class="gestion-header-actions">
+
+                <a href="{% url 'registrar_venta' %}"
+                   class="gestion-create-btn">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Nueva venta
+
+                </a>
+
+                <a href="{% url 'dashboard' %}"
+                   class="gestion-back">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver al panel
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% if ventas %}
+
+        <!-- RESUMEN -->
+        <div class="ventas-summary">
+
+            <div class="ventas-summary-icon">
+                <i class="bi bi-receipt"></i>
+            </div>
+
+            <div>
+                <span>VENTAS REGISTRADAS</span>
+
+                <strong>
+                    {{ ventas|length }}
+                </strong>
+            </div>
+
+            <p>
+                Historial de transacciones registradas
+                en COMETE ESTE.
+            </p>
+
+        </div>
+
+
+        <!-- TABLA -->
+        <div class="gestion-table-card">
+
+            <div class="table-responsive">
+
+                <table class="gestion-table ventas-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Boleta</th>
+                            <th>Registrada por</th>
+                            <th>Evidencia</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for venta in ventas %}
+
+                        <tr>
+
+                            <!-- ID -->
+                            <td data-label="ID">
+
+                                <span class="gestion-id">
+                                    #{{ venta.id }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- FECHA -->
+                            <td data-label="Fecha">
+
+                                <div class="venta-fecha">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <div>
+                                        <strong>
+                                            {{ venta.fecha|date:"d/m/Y" }}
+                                        </strong>
+
+                                        <small>
+                                            {{ venta.fecha|date:"H:i" }}
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- MONTO -->
+                            <td data-label="Monto">
+
+                                <span class="venta-monto">
+                                    ${{ venta.monto }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- MÉTODO DE PAGO -->
+                            <td data-label="Método">
+
+                                {% if venta.metodo_pago == 'efectivo' %}
+
+                                    <span class="metodo-pago metodo-efectivo">
+                                        <i class="bi bi-cash"></i>
+                                        Efectivo
+                                    </span>
+
+                                {% elif venta.metodo_pago == 'debito' %}
+
+                                    <span class="metodo-pago metodo-tarjeta">
+                                        <i class="bi bi-credit-card"></i>
+                                        Débito
+                                    </span>
+
+                                {% elif venta.metodo_pago == 'credito' %}
+
+                                    <span class="metodo-pago metodo-tarjeta">
+                                        <i class="bi bi-credit-card-2-front"></i>
+                                        Crédito
+                                    </span>
+
+                                {% elif venta.metodo_pago == 'transferencia' %}
+
+                                    <span class="metodo-pago metodo-transferencia">
+                                        <i class="bi bi-bank"></i>
+                                        Transferencia
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="metodo-pago">
+                                        {{ venta.get_metodo_pago_display }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- BOLETA -->
+                            <td data-label="Boleta">
+
+                                {% if venta.numero_boleta %}
+
+                                    <span class="venta-boleta">
+                                        <i class="bi bi-receipt-cutoff"></i>
+                                        {{ venta.numero_boleta }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="venta-empty">
+                                        Sin número
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- REGISTRADA POR -->
+                            <td data-label="Registrada por">
+
+                                <div class="gestion-user">
+
+                                    <div class="gestion-user-icon">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+
+                                    <strong>
+                                        {{ venta.registrada_por.username }}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- EVIDENCIA -->
+                            <td data-label="Evidencia">
+
+                                {% if venta.imagen_boleta %}
+
+                                    <a href="{{ venta.imagen_boleta.url }}"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="venta-evidencia">
+
+                                        <i class="bi bi-image"></i>
+                                        Ver boleta
+
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="venta-empty">
+                                        Sin imagen
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- SIN VENTAS -->
+        <div class="gestion-empty">
+
+            <div class="gestion-empty-icon">
+                <i class="bi bi-receipt"></i>
+            </div>
+
+            <h2>
+                No hay ventas registradas
+            </h2>
+
+            <p>
+                Las ventas registradas por el personal
+                aparecerán en esta sección.
+            </p>
+
+            <a href="{% url 'registrar_venta' %}"
+               class="gestion-create-btn">
+
+                <i class="bi bi-plus-lg"></i>
+                Registrar primera venta
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="gestion-footer">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="bi bi-arrow-left"></i>
+                Volver al panel
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
