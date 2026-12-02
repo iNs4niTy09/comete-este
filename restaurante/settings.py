@@ -145,10 +145,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 if DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+    BREVO_API_KEY = os.environ.get('BREVO_API_KEY')
+    BREVO_SENDER_EMAIL = os.environ.get('BREVO_SENDER_EMAIL')
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-    EMAIL_TIMEOUT = 10
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
