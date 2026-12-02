@@ -13,6 +13,10 @@ from django.utils.encoding import force_bytes, force_str
 from django.template.loader import render_to_string
 from django.core.mail import EmailMessage
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 def inicio(request):
     return render(request, 'gestion/inicio.html')
 
@@ -89,10 +93,15 @@ def registro_cliente(request):
                     }
                 )
 
-            except Exception as e:
+            except Exception:
+                logger.exception(
+                    'Error enviando correo de activación'
+                )
+
                 messages.error(
                     request,
-                    f'No fue posible enviar el correo de activación: {e}'
+                    'No fue posible enviar el correo de activación. '
+                    'Inténtalo nuevamente.'
                 )
 
     else:
